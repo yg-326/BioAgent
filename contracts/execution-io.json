@@ -1,0 +1,2039 @@
+{
+  "ExecutionDiagnosis": {
+    "$defs": {
+      "Bound": {
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "enum": [
+              "==",
+              ">=",
+              ">",
+              "<=",
+              "<",
+              "!="
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9.!+_-]{0,63}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "version"
+        ],
+        "title": "Bound",
+        "type": "object"
+      },
+      "Origin": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "user",
+              "document",
+              "model",
+              "resource"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "reference": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Reference",
+            "type": "string"
+          },
+          "source_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Source Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "reference",
+          "source_digest"
+        ],
+        "title": "Origin",
+        "type": "object"
+      },
+      "Requirement": {
+        "additionalProperties": false,
+        "properties": {
+          "channels": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "constraint": {
+            "$ref": "#/$defs/VersionConstraint"
+          },
+          "ecosystem": {
+            "enum": [
+              "python",
+              "r",
+              "conda",
+              "cli"
+            ],
+            "title": "Ecosystem",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,127}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "origin": {
+            "$ref": "#/$defs/Origin"
+          },
+          "steps": {
+            "default": [],
+            "items": {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,127}$",
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "strength": {
+            "default": "hard",
+            "enum": [
+              "hard",
+              "soft"
+            ],
+            "title": "Strength",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ecosystem",
+          "name",
+          "origin"
+        ],
+        "title": "Requirement",
+        "type": "object"
+      },
+      "VersionConstraint": {
+        "additionalProperties": false,
+        "properties": {
+          "terms": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Bound"
+            },
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "title": "VersionConstraint",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Read-only proposal. Code generation never supplies execution authority.",
+    "properties": {
+      "corrected_code": {
+        "default": "",
+        "title": "Corrected Code",
+        "type": "string"
+      },
+      "corrected_language": {
+        "anyOf": [
+          {
+            "enum": [
+              "python",
+              "r",
+              "bash"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Corrected Language"
+      },
+      "diagnosis": {
+        "minLength": 1,
+        "title": "Diagnosis",
+        "type": "string"
+      },
+      "knowledge_question": {
+        "anyOf": [
+          {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Knowledge Question"
+      },
+      "missing_dependencies": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/Requirement"
+        },
+        "title": "Missing Dependencies",
+        "type": "array"
+      },
+      "requires_plan_revision": {
+        "default": false,
+        "title": "Requires Plan Revision",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "diagnosis"
+    ],
+    "title": "ExecutionDiagnosis",
+    "type": "object"
+  },
+  "ExecutionInputBindings": {
+    "additionalProperties": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      ]
+    },
+    "description": "Verified DATA handle -> path; upstream step -> filename/path mapping.",
+    "title": "ExecutionInputBindings",
+    "type": "object"
+  },
+  "ExecutionRequest": {
+    "$defs": {
+      "ArtifactReference": {
+        "additionalProperties": false,
+        "properties": {
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "sha256",
+          "size_bytes",
+          "filename"
+        ],
+        "title": "ArtifactReference",
+        "type": "object"
+      },
+      "EnvironmentAdmission": {
+        "additionalProperties": false,
+        "properties": {
+          "base_admission_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Base Admission Digest",
+            "type": "string"
+          },
+          "binding_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding Digest",
+            "type": "string"
+          },
+          "code_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Code Digest",
+            "type": "string"
+          },
+          "protocol": {
+            "const": "environment-admission/v1",
+            "default": "environment-admission/v1",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "scope_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Scope Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "binding_digest",
+          "scope_digest",
+          "code_digest",
+          "base_admission_digest"
+        ],
+        "title": "EnvironmentAdmission",
+        "type": "object"
+      },
+      "InputAdmission": {
+        "additionalProperties": false,
+        "properties": {
+          "code_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Code Digest",
+            "type": "string"
+          },
+          "input_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Input Digest",
+            "type": "string"
+          },
+          "policy_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Policy Digest",
+            "type": "string"
+          },
+          "protocol": {
+            "const": "input-policy/v1",
+            "default": "input-policy/v1",
+            "title": "Protocol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_digest",
+          "code_digest",
+          "input_digest"
+        ],
+        "title": "InputAdmission",
+        "type": "object"
+      },
+      "RunArtifact": {
+        "additionalProperties": false,
+        "properties": {
+          "caption": {
+            "default": "",
+            "title": "Caption",
+            "type": "string"
+          },
+          "execution_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Execution Id"
+          },
+          "frames": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Frames"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Height"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "media_type": {
+            "default": "application/octet-stream",
+            "title": "Media Type",
+            "type": "string"
+          },
+          "notes": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "original": {
+            "$ref": "#/$defs/ArtifactReference"
+          },
+          "owner_id": {
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "pages": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pages"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ArtifactReference"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "preview_media_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Preview Media Type"
+          },
+          "preview_status": {
+            "default": "unavailable",
+            "enum": [
+              "unavailable",
+              "ready",
+              "failed"
+            ],
+            "title": "Preview Status",
+            "type": "string"
+          },
+          "related_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Related Ids",
+            "type": "array"
+          },
+          "role": {
+            "default": "result",
+            "enum": [
+              "input",
+              "result",
+              "log",
+              "report",
+              "raw"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "source": {
+            "default": "execution",
+            "enum": [
+              "execution",
+              "mcp",
+              "upload",
+              "output"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Width"
+          }
+        },
+        "required": [
+          "owner_id",
+          "task_id",
+          "run_id",
+          "original"
+        ],
+        "title": "RunArtifact",
+        "type": "object"
+      },
+      "StepExecutionContext": {
+        "additionalProperties": false,
+        "description": "A step's input contract; live namespaces never cross this boundary.",
+        "properties": {
+          "attempt": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Attempt",
+            "type": "integer"
+          },
+          "inputs": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/$defs/RunArtifact"
+              },
+              "type": "array"
+            },
+            "title": "Inputs",
+            "type": "object"
+          },
+          "recovery_inputs": {
+            "additionalProperties": {
+              "$ref": "#/$defs/RunArtifact"
+            },
+            "title": "Recovery Inputs",
+            "type": "object"
+          },
+          "signature": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Signature",
+            "type": "string"
+          },
+          "step_id": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Step Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step_id",
+          "signature"
+        ],
+        "title": "StepExecutionContext",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Same execution_id must return the same receipt; executors must deduplicate side effects.",
+    "properties": {
+      "allowed_resource_ids": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Allowed Resource Ids",
+        "type": "array"
+      },
+      "binding_revision": {
+        "minimum": 1,
+        "title": "Binding Revision",
+        "type": "integer"
+      },
+      "capability_authority": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Capability Authority"
+      },
+      "capability_grant": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Capability Grant"
+      },
+      "capability_scope": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Capability Scope"
+      },
+      "code": {
+        "minLength": 1,
+        "title": "Code",
+        "type": "string"
+      },
+      "code_repair_operation_id": {
+        "anyOf": [
+          {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Code Repair Operation Id"
+      },
+      "environment_admission": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/EnvironmentAdmission"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "environment_binding_digest": {
+        "anyOf": [
+          {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Environment Binding Digest"
+      },
+      "execution_domain": {
+        "default": "offline",
+        "enum": [
+          "offline",
+          "public_fetch"
+        ],
+        "title": "Execution Domain",
+        "type": "string"
+      },
+      "execution_id": {
+        "pattern": "^[A-Za-z0-9_-]{1,128}$",
+        "title": "Execution Id",
+        "type": "string"
+      },
+      "input_admission": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/InputAdmission"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "language": {
+        "enum": [
+          "python",
+          "r",
+          "bash"
+        ],
+        "title": "Language",
+        "type": "string"
+      },
+      "owner_id": {
+        "title": "Owner Id",
+        "type": "string"
+      },
+      "parameters": {
+        "additionalProperties": true,
+        "title": "Parameters",
+        "type": "object"
+      },
+      "plan_revision": {
+        "default": 0,
+        "minimum": 0,
+        "title": "Plan Revision",
+        "type": "integer"
+      },
+      "run_id": {
+        "title": "Run Id",
+        "type": "string"
+      },
+      "step_context": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/StepExecutionContext"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "step_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Step Id"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "timeout_seconds": {
+        "anyOf": [
+          {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Timeout Seconds"
+      }
+    },
+    "required": [
+      "owner_id",
+      "task_id",
+      "run_id",
+      "execution_id",
+      "language",
+      "code",
+      "binding_revision",
+      "timeout_seconds"
+    ],
+    "title": "ExecutionRequest",
+    "type": "object"
+  },
+  "FinalCapabilityScope": {
+    "$defs": {
+      "CommittedArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "execution_id": {
+            "minLength": 1,
+            "title": "Execution Id",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "owner_id": {
+            "minLength": 1,
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "run_id": {
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "step_id": {
+            "minLength": 1,
+            "title": "Step Id",
+            "type": "string"
+          },
+          "task_id": {
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "owner_id",
+          "task_id",
+          "run_id",
+          "execution_id",
+          "step_id",
+          "sha256"
+        ],
+        "title": "CommittedArtifactRef",
+        "type": "object"
+      },
+      "EnvironmentBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "$ref": "#/$defs/ImageIdentity"
+          },
+          "lock_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Lock Digest",
+            "type": "string"
+          },
+          "manifest_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Manifest Digest",
+            "type": "string"
+          },
+          "parser_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parser Sha256"
+          },
+          "recipe_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Recipe Digest",
+            "type": "string"
+          },
+          "runtime_contract": {
+            "anyOf": [
+              {
+                "const": "isolated-runtime/v3",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Runtime Contract"
+          },
+          "spec_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Spec Digest",
+            "type": "string"
+          },
+          "template_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Template Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "spec_digest",
+          "lock_digest",
+          "manifest_digest",
+          "template_digest",
+          "image",
+          "recipe_digest"
+        ],
+        "title": "EnvironmentBinding",
+        "type": "object"
+      },
+      "EnvironmentIntent": {
+        "additionalProperties": false,
+        "properties": {
+          "lock_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Lock Digest",
+            "type": "string"
+          },
+          "spec_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Spec Digest",
+            "type": "string"
+          },
+          "template_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Template Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "spec_digest",
+          "template_digest",
+          "lock_digest"
+        ],
+        "title": "EnvironmentIntent",
+        "type": "object"
+      },
+      "ExternalAPIRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "$ref": "#/$defs/ExternalRequestInput"
+          },
+          "method": {
+            "default": "POST",
+            "enum": [
+              "GET",
+              "POST"
+            ],
+            "title": "Method",
+            "type": "string"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "title": "ExternalAPIRequest",
+        "type": "object"
+      },
+      "ExternalGrantRef": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Digest",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "digest"
+        ],
+        "title": "ExternalGrantRef",
+        "type": "object"
+      },
+      "ExternalRequestInput": {
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Fields",
+            "type": "array"
+          },
+          "filename": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\\.json$",
+            "title": "Filename",
+            "type": "string"
+          },
+          "source_step": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Source Step",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_step",
+          "filename",
+          "fields"
+        ],
+        "title": "ExternalRequestInput",
+        "type": "object"
+      },
+      "ImageIdentity": {
+        "additionalProperties": false,
+        "properties": {
+          "architecture": {
+            "enum": [
+              "amd64",
+              "arm64"
+            ],
+            "title": "Architecture",
+            "type": "string"
+          },
+          "image_id": {
+            "pattern": "^sha256:[a-f0-9]{64}$",
+            "title": "Image Id",
+            "type": "string"
+          },
+          "os": {
+            "const": "linux",
+            "default": "linux",
+            "title": "Os",
+            "type": "string"
+          },
+          "registry_digest": {
+            "anyOf": [
+              {
+                "pattern": "^sha256:[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Registry Digest"
+          }
+        },
+        "required": [
+          "image_id",
+          "architecture"
+        ],
+        "title": "ImageIdentity",
+        "type": "object"
+      },
+      "InputPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "languages": {
+            "default": [
+              "python"
+            ],
+            "items": {
+              "enum": [
+                "python",
+                "r",
+                "bash"
+              ],
+              "type": "string"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "protocol": {
+            "const": "input-policy/v1",
+            "default": "input-policy/v1",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "r_parser_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "R Parser Sha256"
+          },
+          "ruleset": {
+            "default": "logical-paths/v1",
+            "enum": [
+              "logical-paths/v1",
+              "docker-logical-paths/v1",
+              "docker-logical-paths/v2",
+              "docker-runtime/v3"
+            ],
+            "title": "Ruleset",
+            "type": "string"
+          },
+          "ruleset_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ruleset Sha256",
+            "type": "string"
+          },
+          "scratch_root": {
+            "const": "scratch",
+            "default": "scratch",
+            "title": "Scratch Root",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ruleset_sha256"
+        ],
+        "title": "InputPolicy",
+        "type": "object"
+      },
+      "PlanCompilation": {
+        "additionalProperties": false,
+        "description": "Backend-generated seal; describes compiled bindings, never grants approval.",
+        "properties": {
+          "binding_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding Digest",
+            "type": "string"
+          },
+          "binding_revision": {
+            "minimum": 1,
+            "title": "Binding Revision",
+            "type": "integer"
+          },
+          "protocol": {
+            "const": "plan-bindings/v1",
+            "default": "plan-bindings/v1",
+            "title": "Protocol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "binding_revision",
+          "binding_digest"
+        ],
+        "title": "PlanCompilation",
+        "type": "object"
+      },
+      "PreparedReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "minLength": 1,
+            "title": "Backend",
+            "type": "string"
+          },
+          "environment_binding": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EnvironmentBinding"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "intent_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Intent Digest",
+            "type": "string"
+          },
+          "owner_id": {
+            "minLength": 1,
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "plan_revision": {
+            "minimum": 1,
+            "title": "Plan Revision",
+            "type": "integer"
+          },
+          "preparation_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Preparation Digest"
+          },
+          "protocol": {
+            "const": "capability/v1",
+            "default": "capability/v1",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "resources": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "title": "Resources",
+            "type": "array"
+          },
+          "run_id": {
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "step_bindings": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Step Bindings",
+            "type": "object"
+          },
+          "task_id": {
+            "minLength": 1,
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner_id",
+          "task_id",
+          "run_id",
+          "plan_revision",
+          "intent_digest",
+          "backend"
+        ],
+        "title": "PreparedReceipt",
+        "type": "object"
+      },
+      "PublicFetchGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "$ref": "#/$defs/PublicFetchPolicy"
+          },
+          "protocol": {
+            "const": "public-fetch/v1",
+            "default": "public-fetch/v1",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "spec": {
+            "$ref": "#/$defs/PublicFetchSpec"
+          }
+        },
+        "required": [
+          "policy",
+          "spec"
+        ],
+        "title": "PublicFetchGrant",
+        "type": "object"
+      },
+      "PublicFetchPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed_hosts": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Allowed Hosts",
+            "type": "array"
+          },
+          "dynamic": {
+            "default": false,
+            "title": "Dynamic",
+            "type": "boolean"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "network": {
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "title": "Network",
+            "type": "string"
+          },
+          "proxy_url": {
+            "title": "Proxy Url",
+            "type": "string"
+          },
+          "revision": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "subnet": {
+            "title": "Subnet",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "allowed_hosts",
+          "network",
+          "subnet",
+          "proxy_url"
+        ],
+        "title": "PublicFetchPolicy",
+        "type": "object"
+      },
+      "PublicFetchSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "api_request": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ExternalAPIRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "dataset": {
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$",
+            "title": "Dataset",
+            "type": "string"
+          },
+          "expected_sha256": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Expected Sha256",
+            "type": "object"
+          },
+          "max_age_seconds": {
+            "default": 86400,
+            "maximum": 31536000,
+            "minimum": 0,
+            "title": "Max Age Seconds",
+            "type": "integer"
+          },
+          "policy_id": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Policy Id",
+            "type": "string"
+          },
+          "redirect_hosts": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Redirect Hosts",
+            "type": "array"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Release"
+          },
+          "urls": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Urls",
+            "type": "array"
+          }
+        },
+        "required": [
+          "policy_id",
+          "dataset",
+          "urls"
+        ],
+        "title": "PublicFetchSpec",
+        "type": "object"
+      },
+      "RecoveryObligation": {
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "protocol": {
+            "const": "execution-recovery/v1",
+            "default": "execution-recovery/v1",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "source_execution_id": {
+            "title": "Source Execution Id",
+            "type": "string"
+          },
+          "source_receipt_digest": {
+            "title": "Source Receipt Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id",
+          "source_execution_id",
+          "source_receipt_digest"
+        ],
+        "title": "RecoveryObligation",
+        "type": "object"
+      },
+      "RequirementSource": {
+        "additionalProperties": false,
+        "properties": {
+          "ecosystem": {
+            "enum": [
+              "r",
+              "python",
+              "tool"
+            ],
+            "title": "Ecosystem",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "source_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Source Digest",
+            "type": "string"
+          },
+          "source_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Source Id",
+            "type": "string"
+          },
+          "source_kind": {
+            "enum": [
+              "user_pin",
+              "document_requirement",
+              "model_suggestion"
+            ],
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "source_revision": {
+            "minimum": 1,
+            "title": "Source Revision",
+            "type": "integer"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Version"
+          }
+        },
+        "required": [
+          "ecosystem",
+          "name",
+          "source_kind",
+          "source_id",
+          "source_revision",
+          "source_digest"
+        ],
+        "title": "RequirementSource",
+        "type": "object"
+      },
+      "ResourceRef": {
+        "additionalProperties": false,
+        "properties": {
+          "definition_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Definition Digest",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Kind",
+            "type": "string"
+          },
+          "owner_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Version"
+          }
+        },
+        "required": [
+          "id",
+          "owner_id",
+          "revision",
+          "kind",
+          "definition_digest"
+        ],
+        "title": "ResourceRef",
+        "type": "object"
+      },
+      "StepCapabilityGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Artifact Ids",
+            "type": "array"
+          },
+          "artifact_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/CommittedArtifactRef"
+            },
+            "title": "Artifact Refs",
+            "type": "array"
+          },
+          "data_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "title": "Data Refs",
+            "type": "array"
+          },
+          "execution_domain": {
+            "default": "offline",
+            "enum": [
+              "offline",
+              "public_fetch"
+            ],
+            "title": "Execution Domain",
+            "type": "string"
+          },
+          "external_grant": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ExternalGrantRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "external_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "title": "External Refs",
+            "type": "array"
+          },
+          "input_bindings": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Input Bindings",
+            "type": "object"
+          },
+          "public_fetch": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PublicFetchGrant"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "service_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "title": "Service Refs",
+            "type": "array"
+          },
+          "skill_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "title": "Skill Refs",
+            "type": "array"
+          },
+          "software_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "title": "Software Refs",
+            "type": "array"
+          },
+          "step_id": {
+            "minLength": 1,
+            "title": "Step Id",
+            "type": "string"
+          },
+          "tool_calls": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ToolCallsGrant"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "tool_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "title": "Tool Refs",
+            "type": "array"
+          },
+          "upstream_steps": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Upstream Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "step_id"
+        ],
+        "title": "StepCapabilityGrant",
+        "type": "object"
+      },
+      "ToolArgumentPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "exact",
+              "bounded_schema"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "schema": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Schema"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "ToolArgumentPolicy",
+        "type": "object"
+      },
+      "ToolCallGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "arguments": {
+            "$ref": "#/$defs/ToolArgumentPolicy"
+          },
+          "max_calls": {
+            "anyOf": [
+              {
+                "maximum": 64,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Calls"
+          },
+          "resource_bindings": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Resource Bindings",
+            "type": "object"
+          },
+          "tool_ref": {
+            "$ref": "#/$defs/ResourceRef"
+          }
+        },
+        "required": [
+          "tool_ref",
+          "arguments"
+        ],
+        "title": "ToolCallGrant",
+        "type": "object"
+      },
+      "ToolCallsGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "calls": {
+            "items": {
+              "$ref": "#/$defs/ToolCallGrant"
+            },
+            "title": "Calls",
+            "type": "array"
+          },
+          "max_calls_per_step_attempt": {
+            "anyOf": [
+              {
+                "maximum": 64,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Calls Per Step Attempt"
+          },
+          "protocol": {
+            "default": "codeact-tool-calls/v1",
+            "enum": [
+              "codeact-tool-calls/v1",
+              "codeact-tool-calls/v2"
+            ],
+            "title": "Protocol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "calls"
+        ],
+        "title": "ToolCallsGrant",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "binding_revision": {
+        "minimum": 1,
+        "title": "Binding Revision",
+        "type": "integer"
+      },
+      "compilation": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PlanCompilation"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "environment_intent": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/EnvironmentIntent"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "grants": {
+        "items": {
+          "$ref": "#/$defs/StepCapabilityGrant"
+        },
+        "title": "Grants",
+        "type": "array"
+      },
+      "input_policy": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/InputPolicy"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "owner_id": {
+        "minLength": 1,
+        "title": "Owner Id",
+        "type": "string"
+      },
+      "plan_digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Plan Digest",
+        "type": "string"
+      },
+      "plan_revision": {
+        "minimum": 1,
+        "title": "Plan Revision",
+        "type": "integer"
+      },
+      "prepared": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PreparedReceipt"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "protocol": {
+        "const": "capability/v1",
+        "default": "capability/v1",
+        "title": "Protocol",
+        "type": "string"
+      },
+      "recovery_obligation": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RecoveryObligation"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "resources": {
+        "items": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "title": "Resources",
+        "type": "array"
+      },
+      "run_id": {
+        "minLength": 1,
+        "title": "Run Id",
+        "type": "string"
+      },
+      "sources": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/RequirementSource"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "task_id": {
+        "minLength": 1,
+        "title": "Task Id",
+        "type": "string"
+      },
+      "user_pins": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "title": "User Pins",
+        "type": "array"
+      }
+    },
+    "required": [
+      "owner_id",
+      "task_id",
+      "run_id",
+      "plan_revision",
+      "binding_revision",
+      "plan_digest",
+      "resources",
+      "grants"
+    ],
+    "title": "FinalCapabilityScope",
+    "type": "object"
+  },
+  "InputAdmission": {
+    "additionalProperties": false,
+    "properties": {
+      "code_digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Code Digest",
+        "type": "string"
+      },
+      "input_digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Input Digest",
+        "type": "string"
+      },
+      "policy_digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Policy Digest",
+        "type": "string"
+      },
+      "protocol": {
+        "const": "input-policy/v1",
+        "default": "input-policy/v1",
+        "title": "Protocol",
+        "type": "string"
+      }
+    },
+    "required": [
+      "policy_digest",
+      "code_digest",
+      "input_digest"
+    ],
+    "title": "InputAdmission",
+    "type": "object"
+  },
+  "InputPolicy": {
+    "additionalProperties": false,
+    "properties": {
+      "languages": {
+        "default": [
+          "python"
+        ],
+        "items": {
+          "enum": [
+            "python",
+            "r",
+            "bash"
+          ],
+          "type": "string"
+        },
+        "title": "Languages",
+        "type": "array"
+      },
+      "protocol": {
+        "const": "input-policy/v1",
+        "default": "input-policy/v1",
+        "title": "Protocol",
+        "type": "string"
+      },
+      "r_parser_sha256": {
+        "anyOf": [
+          {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "R Parser Sha256"
+      },
+      "ruleset": {
+        "default": "logical-paths/v1",
+        "enum": [
+          "logical-paths/v1",
+          "docker-logical-paths/v1",
+          "docker-logical-paths/v2",
+          "docker-runtime/v3"
+        ],
+        "title": "Ruleset",
+        "type": "string"
+      },
+      "ruleset_sha256": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Ruleset Sha256",
+        "type": "string"
+      },
+      "scratch_root": {
+        "const": "scratch",
+        "default": "scratch",
+        "title": "Scratch Root",
+        "type": "string"
+      }
+    },
+    "required": [
+      "ruleset_sha256"
+    ],
+    "title": "InputPolicy",
+    "type": "object"
+  },
+  "RecoveryObligation": {
+    "additionalProperties": false,
+    "properties": {
+      "operation_id": {
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "protocol": {
+        "const": "execution-recovery/v1",
+        "default": "execution-recovery/v1",
+        "title": "Protocol",
+        "type": "string"
+      },
+      "source_execution_id": {
+        "title": "Source Execution Id",
+        "type": "string"
+      },
+      "source_receipt_digest": {
+        "title": "Source Receipt Digest",
+        "type": "string"
+      }
+    },
+    "required": [
+      "operation_id",
+      "source_execution_id",
+      "source_receipt_digest"
+    ],
+    "title": "RecoveryObligation",
+    "type": "object"
+  }
+}

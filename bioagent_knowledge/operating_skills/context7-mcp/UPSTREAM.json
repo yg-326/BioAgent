@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/upstash/context7",
+  "commit": "c06841ef69327d3007203e249266ce7597d96f79",
+  "path": "plugins/agent-plugins/context7/skills/context7-mcp",
+  "license_source": "LICENSE",
+  "license_sha256": "85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "git_blob": "6a10e5ba26b00ffd3a4e7fd08e24585f983dd978",
+      "sha256": "b32af60ae4d023bebce221be82a9f42d57160d6ab3076163c395d708a292d1e6",
+      "bytes": 3655
+    }
+  ],
+  "roles": [
+    "planner",
+    "main"
+  ],
+  "kind": "upstream-operation",
+  "scripts_executed": false
+}

@@ -1,0 +1,22 @@
+# Optional HTTPS gateway, reusing the existing nginx certificate layout.
+resolver 127.0.0.11 valid=10s ipv6=off;
+upstream bioagent_product {
+    zone bioagent_product 64k;
+    server api:8000 resolve;
+    keepalive 16;
+}
+server {
+    listen 80;
+    server_name ${PUBLIC_DOMAIN};
+    return 308 https://${PUBLIC_DOMAIN}$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name ${PUBLIC_DOMAIN};
+    ssl_certificate /etc/letsencrypt/live/${PUBLIC_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${PUBLIC_DOMAIN}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    include /etc/nginx/conf.d/product-locations.inc;
+}

@@ -1,0 +1,15 @@
+services:
+  nginx:
+    ports:
+      - ${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_HTTPS_PORT:-8443}:443
+    volumes:
+      - type: bind
+        source: ./product.https.conf.template
+        target: /etc/nginx/templates/default.conf.template
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${BIOAGENT_TLS_ROOT:?Set a certificate directory using the existing letsencrypt layout}
+        target: /etc/letsencrypt
+        read_only: true
+        bind: {create_host_path: false}

@@ -1,0 +1,11 @@
+# Certificate bootstrap exposes only the challenge. No credentials/API over HTTP.
+server {
+    listen 80;
+    server_name ${PUBLIC_DOMAIN};
+    server_tokens off;
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/acme;
+        default_type text/plain;
+    }
+    location / { return 503; }
+}

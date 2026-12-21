@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+  "path": "skills/scientific-critical-thinking",
+  "license_source": "LICENSE.md",
+  "license_sha256": "09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "git_blob": "2a2fc151b5b13e4e11ece7410f21a14d5b25e30d",
+      "sha256": "563af70571b7dcd6a96bf2e303bedfdcba623b4e9f082d58f04aacbc961fdae4",
+      "bytes": 13146
+    },
+    {
+      "path": "references/common_biases.md",
+      "git_blob": "0acba93293aaf6df629cc00212c9e86a184efdb0",
+      "sha256": "641e8e8e6dfadac1643ea8691b7d3e4e58cf013f134cd42c71301878096a5a39",
+      "bytes": 12368
+    },
+    {
+      "path": "references/core_capabilities.md",
+      "git_blob": "ca7fec36594abd20921d2aa2ae15e9363d3d58b1",
+      "sha256": "0f337b96aa2d7453433a17824368fbd0638b9469d4f90a5fd23f4167c9dee180",
+      "bytes": 16975
+    },
+    {
+      "path": "references/evidence_hierarchy.md",
+      "git_blob": "e4b4946886cee0b1e35b24309e162e0f9ca6f14b",
+      "sha256": "534fbe991ecfb2d162f755004dc528118ce74a78862917c2911595a522d76e6c",
+      "bytes": 17435
+    },
+    {
+      "path": "references/experimental_design.md",
+      "git_blob": "4be76ae49eb6339e6a72c8d3ee69338c4ea3e347",
+      "sha256": "eca7e42025393984c07676f3d4bc354d217e5604dc2209c76215d31953a7c74c",
+      "bytes": 18227
+    },
+    {
+      "path": "references/logical_fallacies.md",
+      "git_blob": "336a0407f4397f8ad9b218fc4156ef3473d19f70",
+      "sha256": "becfc5bfac7b831dca67cc442cd0fcb42d8eea527a6fc2921c1b704e592ff593",
+      "bytes": 18659
+    },
+    {
+      "path": "references/review_sources.md",
+      "git_blob": "0241f4aa470f86473cd8be196edeff07a274b261",
+      "sha256": "71e75106f36f3e69b28959ad1fec503ccdb21b7f5361ab230173e4812accbf62",
+      "bytes": 7557
+    },
+    {
+      "path": "references/scientific_method.md",
+      "git_blob": "4dee3644c01de3bec9250d19efa58a0a13cbee59",
+      "sha256": "5aa925b97c7a916f819dafc8b42a9c24e4bd3eb2836594e724f1e7f9ae75ea0f",
+      "bytes": 7641
+    },
+    {
+      "path": "references/statistical_pitfalls.md",
+      "git_blob": "1e78cb2d3c6873e7d8289009cc7c9fb772def542",
+      "sha256": "0c43204a0a81110cfeb7c982fa4caa89f274bdcebf096e09e5adfccf31241cb9",
+      "bytes": 21151
+    }
+  ],
+  "roles": [
+    "planner",
+    "main"
+  ],
+  "kind": "upstream-operation",
+  "scripts_executed": false
+}

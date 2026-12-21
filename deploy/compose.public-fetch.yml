@@ -1,0 +1,37 @@
+# Optional overlay, with either existing deployment. Docker Engine >=28.
+# Only Squid and verified public-fetch attempts join this isolated network.
+services:
+  api:
+    environment:
+      BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH: ${BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH:?Set to 1 for the public-fetch overlay}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK:-bioagent-public-fetch-dynamic}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET:-172.30.88.0/24}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP:-172.30.88.2}
+  egress:
+    networks:
+      egress-client: {}
+      egress-uplink:
+        gw_priority: 1
+      public-fetch:
+        ipv4_address: ${BIOAGENT_PUBLIC_FETCH_PROXY_IP:-172.30.87.2}
+      public-fetch-dynamic:
+        ipv4_address: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP:-172.30.88.2}
+    volumes:
+      - ${BIOAGENT_DATA_ROOT:?Prepare deployment}/execution/public-egress:/run/bioagent-public-egress:ro
+networks:
+  public-fetch:
+    name: ${BIOAGENT_PUBLIC_FETCH_NETWORK:-bioagent-public-fetch}
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${BIOAGENT_PUBLIC_FETCH_SUBNET:-172.30.87.0/24}
+  public-fetch-dynamic:
+    name: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK:-bioagent-public-fetch-dynamic}
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET:-172.30.88.0/24}

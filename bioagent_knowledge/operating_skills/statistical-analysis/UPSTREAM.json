@@ -1,0 +1,57 @@
+{
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+  "path": "skills/statistical-analysis",
+  "license_source": "LICENSE.md",
+  "license_sha256": "09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "git_blob": "4ea7453a12e63f0dbc31d7a47ed41fe3ff4c4c1a",
+      "sha256": "e112848726b3713267cac65e4e2c15491a0a26ee1ed628db01195f7e43f97997",
+      "bytes": 23585
+    },
+    {
+      "path": "references/assumptions_and_diagnostics.md",
+      "git_blob": "08fa85f9709297dcad84bfbb138b94df7692685c",
+      "sha256": "6e1ebc110c092845b93e5c6d28f38c8a990780105ba1865f0bd47c007620b073",
+      "bytes": 14654
+    },
+    {
+      "path": "references/bayesian_statistics.md",
+      "git_blob": "e78e65e190fd3a68034f0e1b1706383eb0888022",
+      "sha256": "34d62e1b20dd82a11497be40e07c93e4fdb555d56e4944e200f881c1b7629cbf",
+      "bytes": 14557
+    },
+    {
+      "path": "references/effect_sizes_and_power.md",
+      "git_blob": "44d0c74e9d9d416485b2d7a8f56010494d907bcc",
+      "sha256": "5e1321c9058b2931a1bd2a753c7a8f4295f58274412d62e99a34eabd478e42b2",
+      "bytes": 20907
+    },
+    {
+      "path": "references/reporting_standards.md",
+      "git_blob": "38e0ccd4b1d835504f70a1cea3a6526667fe890a",
+      "sha256": "0a30a1bec63231c94c9c285977acaa4218c50a34c8385857d18f62c61ac817b7",
+      "bytes": 21469
+    },
+    {
+      "path": "references/test_selection_guide.md",
+      "git_blob": "c518d9e57aee5f8713d153cdc6fe154a9293a9e7",
+      "sha256": "e72e00b6ebe9450e5e84849503db223c4908a8d9a68c3b87cf0ab8ec3254fe83",
+      "bytes": 6950
+    },
+    {
+      "path": "scripts/assumption_checks.py",
+      "git_blob": "a55993050ec75027fc7e9b465b4c0b718548b198",
+      "sha256": "3e37a4e04407b5f040f103962ed0e73935d114d3892ee45b5a06a1da42c10341",
+      "bytes": 18387
+    }
+  ],
+  "roles": [
+    "planner",
+    "main"
+  ],
+  "kind": "upstream-operation",
+  "scripts_executed": false
+}

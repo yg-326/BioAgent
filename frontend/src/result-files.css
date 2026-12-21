@@ -1,0 +1,21 @@
+.result-files{margin:24px 0 12px;border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.result-files>header,.file-preview-toolbar,.file-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.result-files>header p{margin:5px 0 0}.result-files>header h3{font-size:15px}
+.file-filters{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}.file-search{display:flex;align-items:center;gap:8px;flex:1;min-width:140px;color:var(--muted)}.file-search input{min-width:0;width:100%;padding:9px 10px}.file-filters select{max-width:100%;font-size:12px}
+.file-history{display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--muted)}
+.file-catalog-scroll,.file-table-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:7px;overscroll-behavior:contain}
+.file-catalog,.file-data-table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}
+.file-catalog th,.file-catalog td,.file-data-table th,.file-data-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.file-catalog thead,.file-data-table thead{background:#101a13;color:var(--muted)}
+.file-catalog th:first-child{width:60%}.file-catalog th:last-child{min-width:100px}.file-catalog td>small{display:block;margin-top:5px}.file-catalog td:last-child{white-space:nowrap}.file-catalog td:last-child button{padding:4px 6px;min-height:28px}
+.file-name{display:flex;align-items:flex-start;gap:9px;min-width:0}.file-name>svg{margin-top:4px;color:var(--muted)}.file-name>div{min-width:0}.file-name a{display:inline-block;overflow-wrap:anywhere;line-height:1.7;text-decoration:underline;text-underline-offset:3px}.file-name small{display:block;margin-top:4px;overflow-wrap:anywhere}
+.file-catalog tr:last-child td,.file-data-table tr:last-child td,.file-data-table tr:last-child th{border-bottom:0}.file-catalog tbody tr:hover{background:#111c15}
+.file-pagination{justify-content:center;margin-top:16px;font-size:12px;color:var(--muted)}
+.artifact-preview{min-width:0}.file-preview-toolbar{padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.file-loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:140px;flex-direction:column;color:var(--muted);text-align:center}.file-loading p{max-width:440px;font-size:13px}
+.file-image{margin-top:18px;overflow:auto;max-height:65dvh;text-align:center;background:#fff;border-radius:6px}.file-image img{max-width:100%;height:auto;vertical-align:middle}
+.file-document{display:block;width:100%;height:60dvh;border:1px solid var(--line);border-radius:6px;margin-top:18px;background:#fff}
+.file-table-scroll{max-height:55dvh}.file-data-table th{position:sticky;top:0;background:#101a13;z-index:1;font-weight:500}.file-data-table tbody th{z-index:0;color:var(--muted);font-variant-numeric:tabular-nums}.file-data-table td{max-width:440px;min-width:110px;overflow-wrap:anywhere;white-space:pre-wrap;font-variant-numeric:tabular-nums}.file-data-table td a{overflow-wrap:anywhere}.file-text{max-height:60dvh}
+.result-files.compact{padding:12px}.compact .file-filters{gap:8px}.compact .file-filters select{width:100%}.compact .file-catalog th:nth-child(2),.compact .file-catalog td:nth-child(2){display:none}
+.review-figures{min-width:0;margin:20px 0}.review-figure{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:8px;min-width:0}.review-figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;overflow-wrap:anywhere}.review-figure img{display:block;max-width:100%;height:auto;margin:12px auto;background:white}.review-figure .file-document{height:460px;max-height:65dvh}.review-figure figcaption button{flex-shrink:0;min-height:44px}
+@media(max-width:600px){.result-files{padding:12px}.file-filters{display:grid;grid-template-columns:minmax(0,1fr)}.file-catalog th,.file-catalog td{padding:10px 8px}.file-catalog th:nth-child(2),.file-catalog td:nth-child(2){display:none}.file-catalog th:first-child{width:70%}.file-preview-toolbar .button{min-height:36px}.file-data-table{font-size:12px}.file-name small{font-size:11px}}

@@ -1,0 +1,42 @@
+{
+  "default_environment": "python-r-bash",
+  "host_root": "/srv/bioagent/execution",
+  "environments": [
+    {
+      "id": "python-r-bash",
+      "image": "bioagent-execution@sha256:REPLACE_WITH_ACTUAL_64_CHARACTER_IMAGE_DIGEST",
+      "compatible_environment_ids": [
+        "python",
+        "r",
+        "bash"
+      ],
+      "user": "10001:10001",
+      "cpus": 2,
+      "memory_bytes": 2147483648,
+      "pids": 128,
+      "max_workspace_bytes": 2147483648,
+      "network": "none",
+      "attempt_isolation": true,
+      "image_dependencies": true
+    }
+  ],
+  "environment_manager": {
+    "templates": [],
+    "retained_templates": [],
+    "source_policies": [],
+    "policy": {
+      "allow_install": true,
+      "allow_unlisted_packages": true,
+      "enforce_limits": true
+    },
+    "native_r": {}
+  },
+  "dependency_preparation": {
+    "root": "/srv/bioagent/execution/image-cache",
+    "max_cache_bytes": 68719476736,
+    "max_material_bytes": 17179869184,
+    "memory_bytes": 4294967296,
+    "cpus": 2,
+    "pids": 128
+  }
+}

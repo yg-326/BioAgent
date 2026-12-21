@@ -1,0 +1,94 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.test-tmp*/
+.task-backups/
+**/mcp-credentials.json
+*.egg-info/
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys and credential stores
+**/api-keys.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local databases and SQLite sidecar files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+runtime/
+deploy/*.env
+deploy/api-keys.json
+deploy/weights/
+deploy/config/*
+!deploy/config/README.md
+deploy/secrets/
+deploy/data/
+
+# Build/test outputs and workstation-only material
+build/
+dist/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results*/
+frontend/playwright-report/
+frontend/.sites-runtime/
+.vscode/
+.idea/
+.codex/
+.agents/
+test_data/
+unused/
+coursework/
+design/
+design-system/
+*.log
+*.pyc
+*.map
+**/deployment.env
+**/*secret*.key
+**/service-token
+**/.env.local
+**/.DS_Store
+**/Thumbs.db
+.handoff-tests/
+.coverage
+htmlcov/
+# Internal audit/history documents are not product documentation.
+/*.md
+!/README.md
+!/CONTRIBUTING.md
+!/THIRD_PARTY_NOTICES.md
+scripts/g04_*
+tests/test_g04_system_recipe.py
+tools/verify_memory_real.py
+
+# Third-party protocol full-texts without a redistribution license.
+# Citations (title + source URL) are preserved in protocol_citations.json.
+bioagent_knowledge/protocols/
+
+# Internal audit/history documents and workstation-only artifacts.
+docs/source-review/
+docs/*.md
+docs/*.json
+frontend/*.md
+!frontend/README.md
+frontend/.test-tmp-*
+examples/*.md
+requirements-lock-windows-py314.txt
+tools/verify_memory_browser.mjs
+
+# Regression tests and test infrastructure are not part of the public release.
+tests/
+frontend/tests/
+frontend/scripts/environment-contract.test.mjs
+frontend/playwright*.config.ts

@@ -1,0 +1,32 @@
+{
+  "name": "bioagent-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:api-types": "node scripts/contracts.mjs",
+    "check:contracts": "node scripts/contracts.mjs --check",
+    "dev": "vite --host 127.0.0.1",
+    "dev:local": "node scripts/local.mjs",
+    "dev:accounts": "node scripts/local.mjs --accounts",
+    "dev:accounts:docker": "node scripts/local.mjs --accounts --docker",
+    "build": "tsc --noEmit && vite build && node scripts/license-notices.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "lucide-react": "latest",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "vite": "^8.0.0",
+    "typescript": "^5.9.3",
+    "@playwright/test": "latest"
+  }
+}

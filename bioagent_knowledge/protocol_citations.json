@@ -1,0 +1,498 @@
+{
+  "description": "Source citations for 82 third-party protocol full-texts that are NOT redistributed in this repository. Full texts are excluded from source and Docker build context pending redistribution clearance; users may import them from their original sources.",
+  "count": 82,
+  "protocols": [
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ AAV ddPCR Titration.txt",
+      "title": "AAV ddPCR Titration",
+      "source": "https://www.addgene.org/protocols/aav-ddpcr-titration/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ AAV Production.txt",
+      "title": "AAV Production",
+      "source": "https://www.addgene.org/protocols/aav-production-hek293-cells/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ AAV Purification.txt",
+      "title": "AAV Purification",
+      "source": "https://www.addgene.org/protocols/aav-purification-iodixanol-gradient-ultracentrifugation/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ AAV Titration by qPCR.txt",
+      "title": "AAV Titration by qPCR",
+      "source": "https://www.addgene.org/protocols/aav-titration-qpcr-using-sybr-green-technology/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Affinity Purification of Recombinant Antibodies with Protein A or Protein G.txt",
+      "title": "Affinity Purification of Recombinant Antibodies with Protein A or Protein G",
+      "source": "https://www.addgene.org/protocols/affinity-purification-recombinant-antibodies/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Antibody Validation Using the Indirect ELISA Method.txt",
+      "title": "Antibody Validation Using the Indirect ELISA Method",
+      "source": "https://www.addgene.org/protocols/ab-validation-indirect-elisa/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Centrifugation.txt",
+      "title": "Centrifugation",
+      "source": "https://www.addgene.org/protocols/centrifugation/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Colony Formation Titering Assay.txt",
+      "title": "Colony Formation Titering Assay",
+      "source": "https://www.addgene.org/protocols/colony-formation-titering-assay/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Coomassie Purity Stain of Recombinant Antibodies.txt",
+      "title": "Coomassie Purity Stain of Recombinant Antibodies",
+      "source": "https://www.addgene.org/protocols/coomassie-purity-stain-recombinant-antibodies/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ CRISPR Library Amplification.txt",
+      "title": "CRISPR Library Amplification",
+      "source": "https://www.addgene.org/protocols/pooled-library-amplification/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ DNA Quantification.txt",
+      "title": "DNA Quantification",
+      "source": "https://www.addgene.org/protocols/dna-quantification/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Fluorescence Titering Assay.txt",
+      "title": "Fluorescence Titering Assay",
+      "source": "https://www.addgene.org/protocols/fluorescence-titering-assay/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ General Transfection.txt",
+      "title": "General Transfection",
+      "source": "https://www.addgene.org/protocols/transfection/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Gibson Assembly Protocol.txt",
+      "title": "Gibson Assembly Protocol",
+      "source": "https://www.addgene.org/protocols/gibson-assembly/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Handling Plasmids from Addgene - Purifying Plasmid DNA.txt",
+      "title": "Handling Plasmids from Addgene - Purifying Plasmid DNA",
+      "source": "https://www.addgene.org/protocols/purify-plasmid-dna/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Immunocytochemistry.txt",
+      "title": "Immunocytochemistry",
+      "source": "https://www.addgene.org/protocols/immunocytochemistry/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Isolating a Monoclonal Cell Population by Limiting Dilution.txt",
+      "title": "Isolating a Monoclonal Cell Population by Limiting Dilution",
+      "source": "https://www.addgene.org/protocols/limiting-dilution/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Kit Free RNA Extraction.txt",
+      "title": "Kit Free RNA Extraction",
+      "source": "https://www.addgene.org/protocols/kit-free-rna-extraction/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Lab Safety for Biosafety Levels One and Two.txt",
+      "title": "Lab Safety for Biosafety Levels One and Two",
+      "source": "https://www.addgene.org/protocols/lab-safety/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Lentivirus ddPCR Titration.txt",
+      "title": "Lentivirus ddPCR Titration",
+      "source": "https://www.addgene.org/protocols/lentivirus-ddpcr-titration/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Lentivirus Production Protocol.txt",
+      "title": "Lentivirus Production Protocol",
+      "source": "https://www.addgene.org/protocols/lentivirus-production/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Ligation Independent Cloning.txt",
+      "title": "Ligation Independent Cloning",
+      "source": "https://www.addgene.org/protocols/lic/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Molecular Biology Protocol - Restriction Digest of Plasmid DNA.txt",
+      "title": "Restriction Digest of Plasmid DNA",
+      "source": "https://www.addgene.org/protocols/restriction-digest/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Personal Protective Equipment (PPE) for BSL-1 and BSL-2 Labs.txt",
+      "title": "Personal Protective Equipment (PPE) for BSL-1 and BSL-2 Labs",
+      "source": "https://www.addgene.org/protocols/ppe/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Pipetting Protocol.txt",
+      "title": "Pipetting Protocol",
+      "source": "https://www.addgene.org/protocols/pipetting/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Plasmid Cloning by PCR (with Protocols).txt",
+      "title": "Addgene: Plasmid Cloning by PCR (with Protocols)",
+      "source": null,
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Plasmid Cloning by Restriction Enzyme Digest (with Protocols).txt",
+      "title": "Plasmid Cloning by Restriction Enzyme Digest (with Protocols)",
+      "source": "https://www.addgene.org/protocols/subcloning/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Plasmid modification by Annealed Oligo Cloning by.txt",
+      "title": "Plasmid Modification by Annealed Oligo Cloning",
+      "source": "https://www.addgene.org/protocols/annealed-oligo-cloning/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Pouring LB Agar Plates.txt",
+      "title": "Pouring LB Agar Plates",
+      "source": "https://www.addgene.org/protocols/pouring-lb-agar-plates/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - Bacterial Transformation.txt",
+      "title": "Bacterial Transformation",
+      "source": "https://www.addgene.org/protocols/bacterial-transformation/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Create a Bacterial Glycerol Stock.txt",
+      "title": "How to Create a Bacterial Glycerol Stock",
+      "source": "https://www.addgene.org/protocols/create-glycerol-stock/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Design Primers.txt",
+      "title": "How to Design Primers",
+      "source": "https://www.addgene.org/protocols/primer-design/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Inoculate a Bacterial Culture.txt",
+      "title": "How to Inoculate a Bacterial Culture",
+      "source": "https://www.addgene.org/protocols/inoculate-bacterial-culture/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Ligate Plasmid DNA.txt",
+      "title": "How to Ligate Plasmid DNA",
+      "source": "https://www.addgene.org/protocols/dna-ligation/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Perform a Diagnostic Digest.txt",
+      "title": "How to Perform a Diagnostic Digest",
+      "source": "https://www.addgene.org/protocols/diagnostic-digest/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Perform Sequence Analysis.txt",
+      "title": "How to Perform Sequence Analysis",
+      "source": "https://www.addgene.org/protocols/sequence-analysis/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Purify DNA from an Agarose Gel.txt",
+      "title": "How to Purify DNA from an Agarose Gel",
+      "source": "https://www.addgene.org/protocols/gel-purification/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Run an Agarose Gel.txt",
+      "title": "Addgene: Protocol - How to Run an Agarose Gel",
+      "source": null,
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - How to Streak a Plate.txt",
+      "title": "How to Streak a Plate",
+      "source": "https://www.addgene.org/protocols/streak-plate/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - Over-Agar Antibiotic Plating.txt",
+      "title": "Over-Agar Antibiotic Plating",
+      "source": "https://www.addgene.org/protocols/over-agar-antibiotic-plating/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Protocol - pLKO.1 – TRC Cloning Vector.txt",
+      "title": "pLKO.1 – TRC Cloning Vector",
+      "source": "https://www.addgene.org/protocols/plko/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Transfection for Recombinant Antibodies.txt",
+      "title": "Addgene: Transfection for Recombinant Antibodies",
+      "source": null,
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Using a Light Microscope Protocol.txt",
+      "title": "Using a Light Microscope Protocol",
+      "source": "https://www.addgene.org/protocols/light-microscope/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Virus Protocol - Generating Stable Cell Lines.txt",
+      "title": "Addgene: Virus Protocol - Generating Stable Cell Lines",
+      "source": null,
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Water Bath Protocol.txt",
+      "title": "Water Bath Protocol",
+      "source": "https://www.addgene.org/protocols/water-bath/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Weighing Reagents Protocol.txt",
+      "title": "Weighing Reagents Protocol",
+      "source": "https://www.addgene.org/protocols/weighing-reagents/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ Western Blot.txt",
+      "title": "Western Blot",
+      "source": "https://www.addgene.org/protocols/western-blot/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/addgene/Addgene_ What is Polymerase Chain Reaction (PCR).txt",
+      "title": "What is Polymerase Chain Reaction (PCR)",
+      "source": "https://www.addgene.org/protocols/pcr/",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Actin Staining Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "Actin Staining Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/microscopy-protocol/actin-staining-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/ActinGreen 488 ReadyProbes Reagent Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "ActinGreen 488 ReadyProbes Reagent Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/actin-green-488-readyprobes-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/ActinRed 555 ReadyProbes Reagent Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "ActinRed 555 ReadyProbes Reagent Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/actin-red-555-readyprobes-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Adherent Cell Culture Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "Adherent Cell Culture Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/gibco-cell-culture-basics/cell-culture-protocols/subculturing-adherent-cells.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/alamarBlue Assays for Cell Viability Protocol, for Microplates _ Thermo Fisher Scientific - US.txt",
+      "title": "alamarBlue Assays for Cell Viability Protocol, for Microplates",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/alamarblue-cell-viability-reagent-for-microplates-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Basic Sandwich ELISA Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "Basic Sandwich ELISA Protocol",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/BestProtocols_ Annexin V Staining Protocol for Flow Cytometry _ Thermo Fisher Scientific - US.txt",
+      "title": "BestProtocols: Annexin V Staining Protocol for Flow Cytometry",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/annexin-v-staining-flow-cytometry.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/BestProtocols_ Cell Preparation for Flow Cytometry Protocols _ Thermo Fisher Scientific - US.txt",
+      "title": "BestProtocols: Cell Preparation for Flow Cytometry Protocols",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/cell-preparation-flow-cytometry.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/BrdU and EdU Double Staining Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "BrdU and EdU Double Staining Protocol",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/BrdU Labeling & Detection Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "BrdU Labeling & Detection Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/brdu-labeling-and-detection-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/BrdU Staining Protocol for Flow Cytometry _ Thermo Fisher Scientific - US.txt",
+      "title": "BrdU Staining Protocol for Flow Cytometry",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/brdu-staining-flow-cytometry.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Caspase Activity Assay Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "Caspase Activity Assay Protocol",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Cell Freezing Protocols _ Thermo Fisher Scientific - US.txt",
+      "title": "Cell Freezing Protocols",
+      "source": "https://www.thermofisher.com/us/en/home/references/gibco-cell-culture-basics/cell-culture-protocols/freezing-cells.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/CellTrace CFSE Cell Proliferation Kit Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "CellTrace CFSE Cell Proliferation Kit Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/celltrace-cfse-cell-proliferation-kit-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/CellTrace Far Red Cell Proliferation Kit Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "CellTrace Far Red Cell Proliferation Kit Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/celltrace-far-red-cell-proliferation-kit-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/CellTrace Violet Cell Proliferation Kit Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "CellTrace Violet Cell Proliferation Kit Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/celltrace-violet-cell-proliferation-kit-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Click-iT EdU Protocol for Flow Cytometry _ Thermo Fisher Scientific - US.txt",
+      "title": "Click-iT EdU Protocol for Flow Cytometry",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/click-it-edu-flow-cytometry-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/DAPI Protocol for Fluorescence Imaging _ Thermo Fisher Scientific - US.txt",
+      "title": "DAPI Protocol for Fluorescence Imaging",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/ELISA Sample Preparation - Adherent and Suspension Cells _ Thermo Fisher Scientific - US.txt",
+      "title": "ELISA Sample Preparation - Adherent and Suspension Cells",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Enzymatic and Non-Enzymatic Cell Dissociation Protocols _ Thermo Fisher Scientific - US.txt",
+      "title": "Enzymatic and Non-Enzymatic Cell Dissociation Protocols",
+      "source": "https://www.thermofisher.com/us/en/home/references/gibco-cell-culture-basics/cell-culture-protocols/cell-dissociation-protocol.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/F-Actin Staining _ Thermo Fisher Scientific - US.txt",
+      "title": "F-Actin Staining",
+      "source": "https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cell-analysis-learning-center/molecular-probes-school-of-fluorescence/imaging-basics/protocols-troubleshooting/protocols/f-actin-staining.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Fluorescence In Situ Hybridization using TSA™ _ Thermo Fisher Scientific - US.txt",
+      "title": "Fluorescence In Situ Hybridization using TSA™",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Functional Mitochondrial Staining _ Thermo Fisher Scientific - US.txt",
+      "title": "Functional Mitochondrial Staining",
+      "source": "https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cell-analysis-learning-center/molecular-probes-school-of-fluorescence/imaging-basics/protocols-troubleshooting/protocols/functional-mitochondrial-staining.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Hoechst 33342 Protocol for Imaging _ Thermo Fisher Scientific - US.txt",
+      "title": "Hoechst 33342 Protocol for Imaging",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Immunolabeling Using Secondary Antibodies _ Thermo Fisher Scientific - US.txt",
+      "title": "Immunolabeling Using Secondary Antibodies",
+      "source": "https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cell-analysis-learning-center/molecular-probes-school-of-fluorescence/imaging-basics/protocols-troubleshooting/protocols/immunolabeling-using-secondary-antibodies.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Mitochondrial Membrane Potential Assay Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "Mitochondrial Membrane Potential Assay Protocol",
+      "source": "Thermo Fisher Scientific - US",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Mounting Coverslips _ Thermo Fisher Scientific - US.txt",
+      "title": "Mounting Coverslips",
+      "source": "https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cell-analysis-learning-center/molecular-probes-school-of-fluorescence/imaging-basics/protocols-troubleshooting/protocols/mounting-coverslips.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Staining 3D Cell Cultures for Imaging _ Thermo Fisher Scientific - US.txt",
+      "title": "Staining 3D Cell Cultures for Imaging",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/staining-3d-cell-cultures-imaging.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Suspension Cell Culture Protocol _ Thermo Fisher Scientific - US.txt",
+      "title": "Suspension Cell Culture Protocol",
+      "source": "https://www.thermofisher.com/us/en/home/references/gibco-cell-culture-basics/cell-culture-protocols/subculturing-suspension-cells.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Trypan Blue Exclusion _ Thermo Fisher Scientific - US.txt",
+      "title": "Trypan Blue Exclusion",
+      "source": "https://www.thermofisher.com/us/en/home/references/gibco-cell-culture-basics/cell-culture-protocols/trypan-blue-exclusion.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/TrypLE Protocol & Counting with an Automated Cell Counter _ Thermo Fisher Scientific - US.txt",
+      "title": "TrypLE Protocol & Counting with an Automated Cell Counter",
+      "source": "https://www.thermofisher.com/us/en/home/references/gibco-cell-culture-basics/cell-culture-protocols/cell-counting-tryple-countess.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Vybrant DyeCycle Green and Orange Stains _ Thermo Fisher Scientific - US.txt",
+      "title": "Vybrant DyeCycle Green and Orange Stains",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/flow-cytometry-protocol/cell-cycle-analysis/vybrant-dyecycle-green-and-orange-stains.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Vybrant DyeCycle Ruby stain _ Thermo Fisher Scientific - US.txt",
+      "title": "Vybrant DyeCycle Ruby stain",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/flow-cytometry-protocol/cell-cycle-analysis/vybrant-dyecycle-ruby-stain.html",
+      "redistribution_reviewed": false
+    },
+    {
+      "file": "bioagent_knowledge/protocols/thermofisher/Vybrant DyeCycle Violet Stain _ Thermo Fisher Scientific - US.txt",
+      "title": "Vybrant DyeCycle Violet Stain",
+      "source": "https://www.thermofisher.com/us/en/home/references/protocols/cell-and-tissue-analysis/protocols/vybrant-dyecycle-violet-stain-protocol.html",
+      "redistribution_reviewed": false
+    }
+  ]
+}

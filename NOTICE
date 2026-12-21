@@ -1,0 +1,9 @@
+BioAgent
+
+BioAgent project source is licensed under Apache License 2.0. Third-party
+components, documents, models and operating-system packages retain their own
+licenses. See LICENSE.biomni, THIRD_PARTY_NOTICES.md and docs/product/licenses.md.
+
+Portions are adapted from Biomni (https://github.com/snap-stanford/Biomni),
+distributed under Apache License 2.0. Modifications and retained materials are
+identified in THIRD_PARTY_NOTICES.md. Original document attribution is preserved.

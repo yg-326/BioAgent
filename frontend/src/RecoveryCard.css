@@ -1,0 +1,6 @@
+.recovery-card .recovery-code-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.recovery-card textarea { width: 100%; min-height: 240px; font-family: monospace; tab-size: 2; resize: vertical; }
+.recovery-card .code-block { max-height: 360px; overflow: auto; white-space: pre; }
+.recovery-card .field { display: flex; flex-direction: column; gap: 8px; }
+.recovery-card section[aria-label="恢复计划修订"] textarea { min-height: 90px; font-family: inherit; }
+@media (max-width: 760px) { .recovery-card .recovery-code-columns { grid-template-columns: 1fr; } }

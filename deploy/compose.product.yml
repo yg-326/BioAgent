@@ -1,0 +1,672 @@
+name: ${BIOAGENT_PROJECT_NAME:-bioagent}
+services:
+  api:
+    image: ${BIOAGENT_CONTROL_IMAGE:?Set a verified GHCR control image}
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    environment:
+      BIOAGENT_PROFILE: real
+      BIOAGENT_API_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/state
+      BIOAGENT_EGRESS_CONFIG: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/secrets/egress-api.json
+      BIOAGENT_ENABLE_EXTERNAL_DISCOVERY: ${BIOAGENT_ENABLE_EXTERNAL_DISCOVERY:-1}
+      BIOAGENT_BRAVE_SEARCH_TOKEN_FILE: ${BIOAGENT_BRAVE_SEARCH_TOKEN_FILE:-}
+      BIOAGENT_EGRESS_PROXY_NETWORKS: ${BIOAGENT_EGRESS_SUBNET:-172.30.86.0/24}
+      BIOAGENT_API_KEYS_FILE: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/secrets/api-keys.json
+      BIOAGENT_INIT_DB: '0'
+      BIOAGENT_DATABASE_URL: mysql+aiomysql://bioagent_api:${MYSQL_API_PASSWORD:?Provision
+        database roles}@mysql:3306/bioagent?charset=utf8mb4
+      BIOAGENT_DATABASE_POOL_SIZE: ${BIOAGENT_DATABASE_POOL_SIZE:-2}
+      BIOAGENT_DATABASE_MAX_OVERFLOW: ${BIOAGENT_DATABASE_MAX_OVERFLOW:-2}
+      BIOAGENT_DATABASE_POOL_TIMEOUT: ${BIOAGENT_DATABASE_POOL_TIMEOUT:-30}
+      BIOAGENT_DATABASE_POOL_RECYCLE: ${BIOAGENT_DATABASE_POOL_RECYCLE:-1800}
+      BIOAGENT_STORAGE_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/files
+      BIOAGENT_EXECUTION_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/execution
+      BIOAGENT_EXECUTION_CONFIG: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/config/environments.json
+      BIOAGENT_KNOW_HOW_DIR: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/know-how
+      BIOAGENT_MCP_NETWORKS: ${BIOAGENT_MCP_NETWORKS:-127.0.0.0/8,::1/128}
+      BIOAGENT_MCP_INTERNAL_HOSTS: ${BIOAGENT_MCP_INTERNAL_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_MCP_HOSTS: ${BIOAGENT_MCP_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_QDRANT_URL: http://qdrant:6333
+      BIOAGENT_QDRANT_API_KEY: ${QDRANT_API_KEY:?Run cloud_admin prepare}
+      BIOAGENT_QDRANT_TIMEOUT_SECONDS: ${BIOAGENT_QDRANT_TIMEOUT_SECONDS:-10}
+      BIOAGENT_REDIS_BROKER_URL: redis://:${REDIS_PASSWORD:?Run cloud_admin prepare}@redis:6379/0
+      BIOAGENT_BACKGROUND_BROKER_URL: redis://:${REDIS_PASSWORD:?Run cloud_admin prepare}@redis:6379/0
+      BIOAGENT_BACKGROUND_QUEUE: ${BIOAGENT_BACKGROUND_QUEUE:-compute}
+      BIOAGENT_BACKGROUND_CONCURRENCY: ${BIOAGENT_BACKGROUND_CONCURRENCY:-1}
+      BIOAGENT_BACKGROUND_POLL_SECONDS: ${BIOAGENT_BACKGROUND_POLL_SECONDS:-0.2}
+      BIOAGENT_BACKGROUND_LEASE_SECONDS: ${BIOAGENT_BACKGROUND_LEASE_SECONDS:-30}
+      BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS:-600}
+      BIOAGENT_BACKGROUND_MAX_EXECUTION_SECONDS: ${BIOAGENT_MAX_EXECUTION_SECONDS:-300}
+      BIOAGENT_BACKGROUND_CLEANUP_SECONDS: ${BIOAGENT_BACKGROUND_CLEANUP_SECONDS:-5}
+      BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS:-5}
+      BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS:-3600}
+      BIOAGENT_QUOTA_MODE: redis
+      BIOAGENT_QUOTA_REDIS_URL: redis://:${REDIS_PASSWORD:?Run cloud_admin prepare}@redis:6379/1
+      BIOAGENT_QUOTA_NAMESPACE: ${BIOAGENT_QUOTA_NAMESPACE:-bioagent}
+      BIOAGENT_QUOTA_LEASE_SECONDS: ${BIOAGENT_QUOTA_LEASE_SECONDS:-30}
+      BIOAGENT_QUOTA_WAIT_SECONDS: ${BIOAGENT_QUOTA_WAIT_SECONDS:-30}
+      BIOAGENT_GLOBAL_ACTIVE_RUNS: ${BIOAGENT_GLOBAL_ACTIVE_RUNS:-1}
+      BIOAGENT_PER_USER_ACTIVE_RUNS: ${BIOAGENT_PER_USER_ACTIVE_RUNS:-1}
+      BIOAGENT_GLOBAL_MODEL_CONCURRENCY: ${BIOAGENT_GLOBAL_MODEL_CONCURRENCY:-4}
+      BIOAGENT_MAX_ACTIVE_RUNS: ${BIOAGENT_MAX_ACTIVE_RUNS:-1}
+      BIOAGENT_MAX_QUEUED_RUNS: ${BIOAGENT_MAX_QUEUED_RUNS:-4}
+      BIOAGENT_LOCAL_MODEL_CONCURRENCY: ${BIOAGENT_LOCAL_MODEL_CONCURRENCY:-2}
+      BIOAGENT_LOCAL_MODEL_QUEUE: ${BIOAGENT_LOCAL_MODEL_QUEUE:-8}
+      BIOAGENT_MAX_MODEL_CALLS: ${BIOAGENT_MAX_MODEL_CALLS:-80}
+      BIOAGENT_MAX_RUN_SECONDS: ${BIOAGENT_MAX_RUN_SECONDS:-1800}
+      BIOAGENT_MAX_EXECUTION_SECONDS: ${BIOAGENT_MAX_EXECUTION_SECONDS:-300}
+      BIOAGENT_CONTROL_POLL_SECONDS: ${BIOAGENT_CONTROL_POLL_SECONDS:-0.2}
+      BIOAGENT_CONTROL_LEASE_SECONDS: ${BIOAGENT_CONTROL_LEASE_SECONDS:-30}
+      BIOAGENT_CANCEL_WAIT_SECONDS: ${BIOAGENT_CANCEL_WAIT_SECONDS:-2}
+      BIOAGENT_SSE_HEARTBEAT_SECONDS: ${BIOAGENT_SSE_HEARTBEAT_SECONDS:-10}
+      BIOAGENT_MODEL_SERVICE_URL: http://models:8081
+      BIOAGENT_MODEL_SERVICE_TOKEN: ${BIOAGENT_MODEL_SERVICE_TOKEN:-}
+      BIOAGENT_MODEL_SERVICE_TIMEOUT: ${BIOAGENT_MODEL_SERVICE_TIMEOUT:-60}
+      BIOAGENT_MODEL_SERVICE_STARTUP_SECONDS: ${BIOAGENT_MODEL_SERVICE_STARTUP_SECONDS:-60}
+      BIOAGENT_MODEL_SERVICE_RETRY_SECONDS: ${BIOAGENT_MODEL_SERVICE_RETRY_SECONDS:-1}
+      BIOAGENT_DOCS_ENABLED: ${BIOAGENT_DOCS_ENABLED:-0}
+      BIOAGENT_ALLOWED_HOSTS: ${PUBLIC_DOMAIN:-localhost},localhost,127.0.0.1
+      BIOAGENT_ACCEL_DOWNLOADS: '1'
+      BIOAGENT_MAX_BODY_BYTES: ${API_MAX_BODY_BYTES:-3145728}
+      BIOAGENT_MAX_FILE_BYTES: ${API_MAX_FILE_BYTES:-2097152}
+      BIOAGENT_FORWARDED_ALLOW_IPS: ${BIOAGENT_NGINX_IP:-172.30.80.10}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH: ${BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH:-1}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK:-bioagent-public-fetch-dynamic}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET:-172.30.88.0/24}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP:-172.30.88.2}
+      BIOAGENT_MCP_CREDENTIALS_FILE: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/secrets/mcp-credentials.json
+      DOCKER_HOST: unix:///var/run/docker.sock
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      BIOAGENT_WEBSITE_HOSTS: ${BIOAGENT_WEBSITE_HOSTS:-localhost,127.0.0.1,[::1]}
+      BIOAGENT_WEBSITE_ORIGIN: ${BIOAGENT_WEBSITE_ORIGIN:-http://localhost:8080}
+    volumes:
+    - type: volume
+      source: runtime
+      target: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}
+    - type: bind
+      source: ${BIOAGENT_DOCKER_SOCKET:-/var/run/docker.sock}
+      target: /var/run/docker.sock
+    networks:
+    - edge-api
+    - sql
+    - queue
+    - vector
+    - inference
+    - egress-client
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      egress:
+        condition: service_healthy
+      models:
+        condition: service_healthy
+      guard:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import os,urllib.request,urllib.parse; host=urllib.parse.urlsplit(os.environ['BIOAGENT_WEBSITE_ORIGIN']).netloc;
+        urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/health/live',headers={'Host':host}),timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    user: ${BIOAGENT_UID:-10001}:${BIOAGENT_GID:-10001}
+    group_add:
+    - ${BIOAGENT_DOCKER_GID:-0}
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: ${BIOAGENT_API_MEMORY:-1536m}
+    cpus: ${BIOAGENT_API_CPUS:-1}
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+    command:
+    - python
+    - /app/deploy/container_admin.py
+    - website
+  worker:
+    image: ${BIOAGENT_CONTROL_IMAGE:?Set a verified GHCR control image}
+    init: true
+    user: ${BIOAGENT_UID:-10001}:${BIOAGENT_GID:-10001}
+    group_add:
+    - ${BIOAGENT_DOCKER_GID:-0}
+    security_opt:
+    - no-new-privileges:true
+    environment:
+      BIOAGENT_PROFILE: real
+      BIOAGENT_INIT_DB: '0'
+      BIOAGENT_API_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/state
+      BIOAGENT_STORAGE_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/files
+      BIOAGENT_EXECUTION_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/execution
+      BIOAGENT_EXECUTION_CONFIG: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/config/environments.json
+      BIOAGENT_ENABLE_EXTERNAL_DISCOVERY: ${BIOAGENT_ENABLE_EXTERNAL_DISCOVERY:-1}
+      BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH: ${BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH:-1}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK:-bioagent-public-fetch-dynamic}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET:-172.30.88.0/24}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP:-172.30.88.2}
+      BIOAGENT_MCP_HOSTS: ${BIOAGENT_MCP_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_MCP_NETWORKS: ${BIOAGENT_MCP_NETWORKS:-127.0.0.0/8,::1/128}
+      BIOAGENT_MCP_INTERNAL_HOSTS: ${BIOAGENT_MCP_INTERNAL_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_EGRESS_PROXY_NETWORKS: ${BIOAGENT_EGRESS_SUBNET:-172.30.86.0/24}
+      BIOAGENT_EGRESS_CONFIG: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/secrets/egress-worker.json
+      BIOAGENT_MCP_CREDENTIALS_FILE: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/secrets/mcp-credentials.json
+      DOCKER_HOST: unix:///var/run/docker.sock
+      BIOAGENT_DATABASE_URL: mysql+aiomysql://bioagent_worker:${MYSQL_WORKER_PASSWORD:?Provision
+        database roles}@mysql:3306/bioagent?charset=utf8mb4
+      BIOAGENT_DATABASE_POOL_SIZE: ${BIOAGENT_DATABASE_POOL_SIZE:-2}
+      BIOAGENT_DATABASE_MAX_OVERFLOW: ${BIOAGENT_DATABASE_MAX_OVERFLOW:-2}
+      BIOAGENT_DATABASE_POOL_TIMEOUT: ${BIOAGENT_DATABASE_POOL_TIMEOUT:-30}
+      BIOAGENT_DATABASE_POOL_RECYCLE: ${BIOAGENT_DATABASE_POOL_RECYCLE:-1800}
+      BIOAGENT_REDIS_BROKER_URL: redis://:${REDIS_PASSWORD:?Run cloud_admin prepare}@redis:6379/0
+      BIOAGENT_BACKGROUND_BROKER_URL: redis://:${REDIS_PASSWORD:?Run cloud_admin prepare}@redis:6379/0
+      BIOAGENT_BACKGROUND_QUEUE: ${BIOAGENT_BACKGROUND_QUEUE:-compute}
+      BIOAGENT_BACKGROUND_CONCURRENCY: ${BIOAGENT_BACKGROUND_CONCURRENCY:-1}
+      BIOAGENT_BACKGROUND_POLL_SECONDS: ${BIOAGENT_BACKGROUND_POLL_SECONDS:-0.2}
+      BIOAGENT_BACKGROUND_LEASE_SECONDS: ${BIOAGENT_BACKGROUND_LEASE_SECONDS:-30}
+      BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS:-600}
+      BIOAGENT_BACKGROUND_MAX_EXECUTION_SECONDS: ${BIOAGENT_MAX_EXECUTION_SECONDS:-300}
+      BIOAGENT_BACKGROUND_CLEANUP_SECONDS: ${BIOAGENT_BACKGROUND_CLEANUP_SECONDS:-5}
+      BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS:-5}
+      BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS:-3600}
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      BIOAGENT_WEBSITE_HOSTS: ${BIOAGENT_WEBSITE_HOSTS:-localhost,127.0.0.1,[::1]}
+    volumes:
+    - type: volume
+      source: runtime
+      target: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}
+    - type: bind
+      source: ${BIOAGENT_DOCKER_SOCKET:-/var/run/docker.sock}
+      target: /var/run/docker.sock
+    networks:
+    - sql
+    - queue
+    - egress-client
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+    restart: unless-stopped
+    command:
+    - python
+    - /app/deploy/container_admin.py
+    - worker
+    stop_grace_period: ${BIOAGENT_WORKER_STOP_GRACE_SECONDS:-400}s
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      egress:
+        condition: service_healthy
+      guard:
+        condition: service_healthy
+    mem_limit: ${BIOAGENT_WORKER_MEMORY:-768m}
+    cpus: ${BIOAGENT_WORKER_CPUS:-1}
+    pids_limit: 256
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - /app/deploy/container_admin.py
+      - worker-health
+      interval: 15s
+      timeout: 8s
+      start_period: 30s
+      retries: 4
+  init:
+    image: ${BIOAGENT_CONTROL_IMAGE:?Set a verified GHCR control image}
+    user: ${BIOAGENT_UID:-10001}:${BIOAGENT_GID:-10001}
+    security_opt:
+    - no-new-privileges:true
+    profiles:
+    - maintenance
+    restart: 'no'
+    command:
+    - python
+    - /app/deploy/container_admin.py
+    - init
+    environment:
+      BIOAGENT_PROFILE: real
+      BIOAGENT_INIT_DB: '0'
+      BIOAGENT_API_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/state
+      BIOAGENT_STORAGE_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/files
+      BIOAGENT_EXECUTION_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/execution
+      BIOAGENT_DATABASE_URL: mysql+aiomysql://root:${MYSQL_ROOT_PASSWORD:?Run cloud_admin
+        prepare}@mysql:3306/bioagent?charset=utf8mb4
+      BIOAGENT_QDRANT_URL: http://qdrant:6333
+      BIOAGENT_QDRANT_API_KEY: ${QDRANT_API_KEY:?Run cloud_admin prepare}
+      BIOAGENT_EXECUTION_CONFIG: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/config/environments.json
+      BIOAGENT_ENABLE_EXTERNAL_DISCOVERY: ${BIOAGENT_ENABLE_EXTERNAL_DISCOVERY:-1}
+      BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH: ${BIOAGENT_ENABLE_DYNAMIC_PUBLIC_FETCH:-1}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK:-bioagent-public-fetch-dynamic}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET:-172.30.88.0/24}
+      BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP:-172.30.88.2}
+      BIOAGENT_MCP_HOSTS: ${BIOAGENT_MCP_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_MCP_NETWORKS: ${BIOAGENT_MCP_NETWORKS:-127.0.0.0/8,::1/128}
+      BIOAGENT_MCP_INTERNAL_HOSTS: ${BIOAGENT_MCP_INTERNAL_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_EGRESS_PROXY_NETWORKS: ${BIOAGENT_EGRESS_SUBNET:-172.30.86.0/24}
+      BIOAGENT_EGRESS_CONFIG: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/secrets/egress-api.json
+      BIOAGENT_MCP_CREDENTIALS_FILE: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/secrets/mcp-credentials.json
+      DOCKER_HOST: unix:///var/run/docker.sock
+      BIOAGENT_DATABASE_POOL_SIZE: ${BIOAGENT_DATABASE_POOL_SIZE:-2}
+      BIOAGENT_DATABASE_MAX_OVERFLOW: ${BIOAGENT_DATABASE_MAX_OVERFLOW:-2}
+      BIOAGENT_DATABASE_POOL_TIMEOUT: ${BIOAGENT_DATABASE_POOL_TIMEOUT:-30}
+      BIOAGENT_DATABASE_POOL_RECYCLE: ${BIOAGENT_DATABASE_POOL_RECYCLE:-1800}
+      BIOAGENT_REDIS_BROKER_URL: redis://:${REDIS_PASSWORD:?Run cloud_admin prepare}@redis:6379/0
+      BIOAGENT_BACKGROUND_BROKER_URL: redis://:${REDIS_PASSWORD:?Run cloud_admin prepare}@redis:6379/0
+      BIOAGENT_BACKGROUND_QUEUE: ${BIOAGENT_BACKGROUND_QUEUE:-compute}
+      BIOAGENT_BACKGROUND_CONCURRENCY: ${BIOAGENT_BACKGROUND_CONCURRENCY:-1}
+      BIOAGENT_BACKGROUND_POLL_SECONDS: ${BIOAGENT_BACKGROUND_POLL_SECONDS:-0.2}
+      BIOAGENT_BACKGROUND_LEASE_SECONDS: ${BIOAGENT_BACKGROUND_LEASE_SECONDS:-30}
+      BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS:-600}
+      BIOAGENT_BACKGROUND_MAX_EXECUTION_SECONDS: ${BIOAGENT_MAX_EXECUTION_SECONDS:-300}
+      BIOAGENT_BACKGROUND_CLEANUP_SECONDS: ${BIOAGENT_BACKGROUND_CLEANUP_SECONDS:-5}
+      BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS:-5}
+      BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS:-3600}
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      BIOAGENT_WEBSITE_HOSTS: ${BIOAGENT_WEBSITE_HOSTS:-localhost,127.0.0.1,[::1]}
+    volumes:
+    - type: volume
+      source: runtime
+      target: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}
+    - type: bind
+      source: ${BIOAGENT_DOCKER_SOCKET:-/var/run/docker.sock}
+      target: /var/run/docker.sock
+    networks:
+    - sql
+    - vector
+    depends_on:
+      mysql:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    mem_limit: 768m
+    pids_limit: 128
+    group_add:
+    - ${BIOAGENT_DOCKER_GID:-0}
+  mysql:
+    image: ${MYSQL_IMAGE:-mysql:8.4}
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: bioagent
+      MYSQL_USER: bioagent
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run cloud_admin prepare}
+      MYSQL_API_PASSWORD: ${MYSQL_API_PASSWORD:?Provision database roles}
+      MYSQL_WORKER_PASSWORD: ${MYSQL_WORKER_PASSWORD:?Provision database roles}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run cloud_admin prepare}
+    command:
+    - --character-set-server=utf8mb4
+    - --collation-server=utf8mb4_unicode_ci
+    - --innodb-buffer-pool-size=${BIOAGENT_MYSQL_BUFFER_POOL_BYTES:-536870912}
+    - --max-connections=${BIOAGENT_MYSQL_MAX_CONNECTIONS:-60}
+    volumes:
+    - ./mysql/roles.sh:/etc/bioagent-mysql/roles.sh:ro
+    - type: volume
+      source: mysql-data
+      target: /var/lib/mysql
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP --host=127.0.0.1 --user=bioagent
+        --database=bioagent --silent --execute="SELECT 1" >/dev/null
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 12
+    stop_grace_period: 60s
+    mem_limit: ${BIOAGENT_MYSQL_MEMORY:-1536m}
+    cpus: 1
+    networks:
+    - sql
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+  redis:
+    image: ${REDIS_IMAGE:-redis:7.4-alpine}
+    restart: unless-stopped
+    command:
+    - /bin/sh
+    - /etc/bioagent-redis/start.sh
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Run cloud_admin prepare}
+      BIOAGENT_REDIS_MAXMEMORY_BYTES: ${BIOAGENT_REDIS_MAXMEMORY_BYTES:-134217728}
+    volumes:
+    - type: bind
+      source: ./redis/start.sh
+      target: /etc/bioagent-redis/start.sh
+      read_only: true
+      bind:
+        create_host_path: false
+    - type: volume
+      source: redis-data
+      target: /data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli --raw ping | grep -qx PONG
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    stop_grace_period: 30s
+    mem_limit: ${BIOAGENT_REDIS_MEMORY:-384m}
+    cpus: 0.5
+    networks:
+    - queue
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+  qdrant:
+    image: ${QDRANT_IMAGE:-qdrant/qdrant:v1.19.0}
+    restart: unless-stopped
+    user: ${BIOAGENT_UID:-10001}:${BIOAGENT_GID:-10001}
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Run cloud_admin prepare}
+      QDRANT__TELEMETRY_DISABLED: 'true'
+      QDRANT_INIT_FILE_PATH: /qdrant/storage/.qdrant-initialized
+    volumes:
+    - type: volume
+      source: qdrant-data
+      target: /qdrant/storage
+    - type: volume
+      source: qdrant-snapshots
+      target: /qdrant/snapshots
+    healthcheck:
+      test:
+      - CMD
+      - bash
+      - -ec
+      - 'exec 3<>/dev/tcp/127.0.0.1/6333; printf "GET /readyz HTTP/1.0\r\nHost: localhost\r\n\r\n"
+        >&3; IFS= read -r status <&3; [[ "$$status" == *" 200 "* ]]'
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+    stop_grace_period: 60s
+    mem_limit: ${BIOAGENT_QDRANT_MEMORY:-1g}
+    cpus: 1
+    networks:
+    - vector
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
+  models:
+    image: ${BIOAGENT_MODELS_IMAGE:?Set a verified GHCR models image}
+    restart: unless-stopped
+    init: true
+    command:
+    - python
+    - -m
+    - inference_http
+    environment:
+      BIOAGENT_INFERENCE_PROFILE: real
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      BIOAGENT_MODEL_SERVICE_TOKEN: ${BIOAGENT_MODEL_SERVICE_TOKEN:-}
+      BIOAGENT_BGE_MODEL_DIR: /models/bge-m3
+      BIOAGENT_RERANKER_MODEL_DIR: /models/reranker
+      BIOAGENT_INFERENCE_DEVICE: cpu
+      OMP_NUM_THREADS: ${BIOAGENT_INFERENCE_THREADS:-2}
+      MKL_NUM_THREADS: ${BIOAGENT_INFERENCE_THREADS:-2}
+      OPENBLAS_NUM_THREADS: ${BIOAGENT_INFERENCE_THREADS:-2}
+    volumes:
+    - type: volume
+      source: runtime
+      target: /models
+      read_only: true
+      volume:
+        subpath: weights
+    networks:
+    - inference
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - 'import os, urllib.request; r = urllib.request.Request(''http://127.0.0.1:8081/v1/profile'',
+        headers={''Authorization'': ''Bearer '' + os.environ[''BIOAGENT_MODEL_SERVICE_TOKEN'']});
+        urllib.request.urlopen(r, timeout=3)'
+      interval: 5s
+      timeout: 4s
+      start_period: 300s
+      retries: 3
+    mem_limit: ${BIOAGENT_MODELS_MEMORY:-8g}
+    cpus: ${BIOAGENT_MODELS_CPUS:-2}
+    pids_limit: 512
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+  nginx:
+    image: ${BIOAGENT_GATEWAY_IMAGE:?Set a verified GHCR web image}
+    restart: unless-stopped
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-localhost}
+      API_MAX_BODY_BYTES: ${API_MAX_BODY_BYTES:-3145728}
+      NGINX_ENVSUBST_FILTER: ^(PUBLIC_DOMAIN|API_MAX_BODY_BYTES|BIOAGENT_RUNTIME_ROOT)$
+      BIOAGENT_RUNTIME_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}
+    ports:
+    - ${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_HTTP_PORT:-8080}:80
+    volumes:
+    - type: volume
+      source: runtime
+      target: /data/files
+      read_only: true
+      volume:
+        subpath: files
+    networks:
+      edge-api:
+        ipv4_address: ${BIOAGENT_NGINX_IP:-172.30.80.10}
+      edge-public: {}
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.5
+    stop_grace_period: 20s
+    healthcheck:
+      test:
+      - CMD
+      - nginx
+      - -t
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+  egress:
+    image: ${BIOAGENT_EGRESS_IMAGE:?Set a verified GHCR egress image}
+    user: ${BIOAGENT_UID:-10001}:${BIOAGENT_GID:-10001}
+    entrypoint:
+    - squid
+    command:
+    - -N
+    - -f
+    - /etc/bioagent-egress/squid.conf
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    tmpfs:
+    - /tmp:rw,nosuid,nodev,size=16777216
+    volumes:
+    - type: volume
+      source: runtime
+      target: /etc/bioagent-egress
+      read_only: true
+      volume:
+        subpath: config/egress
+    - type: volume
+      source: runtime
+      target: /run/bioagent-public-egress
+      read_only: true
+      volume:
+        subpath: execution/public-egress
+    networks:
+      egress-client: {}
+      egress-uplink:
+        gw_priority: 1
+      public-fetch:
+        ipv4_address: ${BIOAGENT_PUBLIC_FETCH_PROXY_IP:-172.30.87.2}
+      public-fetch-dynamic:
+        ipv4_address: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_PROXY_IP:-172.30.88.2}
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    healthcheck:
+      test:
+      - CMD
+      - bash
+      - -ec
+      - 'exec 3<>/dev/tcp/127.0.0.1/3128; printf "CONNECT 127.0.0.1:443 HTTP/1.1\r\nHost:
+        127.0.0.1:443\r\n\r\n" >&3; IFS= read -r status <&3; [[ "$$status" == *" 403
+        "* ]]'
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '3'
+  guard:
+    image: ${BIOAGENT_CONTROL_IMAGE:?Set a verified GHCR control image}
+    init: true
+    restart: unless-stopped
+    user: ${BIOAGENT_UID:-10001}:${BIOAGENT_GID:-10001}
+    group_add:
+    - ${BIOAGENT_DOCKER_GID:-0}
+    security_opt:
+    - no-new-privileges:true
+    networks:
+    - queue
+    environment:
+      BIOAGENT_EXECUTION_ROOT: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}/execution
+    volumes:
+    - type: volume
+      source: runtime
+      target: ${BIOAGENT_RUNTIME_ROOT:-/var/lib/docker/volumes/bioagent-data/_data}
+    - type: bind
+      source: ${BIOAGENT_DOCKER_SOCKET:-/var/run/docker.sock}
+      target: /var/run/docker.sock
+    command:
+    - python
+    - /app/deploy/container_admin.py
+    - guard
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - /app/deploy/container_admin.py
+      - guard-health
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    mem_limit: 256m
+    pids_limit: 64
+  volume-init:
+    image: ${BIOAGENT_CONTROL_IMAGE:?Set a verified GHCR control image}
+    user: 0:0
+    restart: 'no'
+    network_mode: none
+    read_only: true
+    cap_drop:
+    - ALL
+    cap_add:
+    - CHOWN
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 32
+    environment:
+      BIOAGENT_UID: ${BIOAGENT_UID:-10001}
+      BIOAGENT_GID: ${BIOAGENT_GID:-10001}
+    volumes:
+    - type: volume
+      source: qdrant-data
+      target: /volumes/qdrant
+    - type: volume
+      source: qdrant-snapshots
+      target: /volumes/snapshots
+    command:
+    - python
+    - /app/deploy/container_admin.py
+    - prepare-volumes
+volumes:
+  runtime:
+    name: ${BIOAGENT_DATA_VOLUME:-bioagent-data}
+    external: true
+  mysql-data: {}
+  redis-data: {}
+  qdrant-data: {}
+  qdrant-snapshots: {}
+networks:
+  edge-api:
+    internal: true
+    ipam:
+      config:
+      - subnet: ${BIOAGENT_NETWORK_SUBNET:-172.30.80.0/24}
+  edge-public: {}
+  sql:
+    internal: true
+  queue:
+    internal: true
+  vector:
+    internal: true
+  inference:
+    internal: true
+  egress-client:
+    internal: true
+    ipam:
+      config:
+      - subnet: ${BIOAGENT_EGRESS_SUBNET:-172.30.86.0/24}
+  egress-uplink: {}
+  public-fetch:
+    name: ${BIOAGENT_PUBLIC_FETCH_NETWORK:-bioagent-public-fetch}
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+      - subnet: ${BIOAGENT_PUBLIC_FETCH_SUBNET:-172.30.87.0/24}
+  public-fetch-dynamic:
+    name: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_NETWORK:-bioagent-public-fetch-dynamic}
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+      - subnet: ${BIOAGENT_PUBLIC_FETCH_DYNAMIC_SUBNET:-172.30.88.0/24}

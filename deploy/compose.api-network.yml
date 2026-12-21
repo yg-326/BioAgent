@@ -1,0 +1,204 @@
+# Stage 5/6 fragment. Merge with storage/compute services in the deployment stage.
+# No database, Redis, model weights or Docker daemon starts on the developer PC.
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/api/Dockerfile
+      args:
+        BIOAGENT_UID: ${BIOAGENT_UID:-10001}
+        BIOAGENT_GID: ${BIOAGENT_GID:-10001}
+    image: ${BIOAGENT_API_IMAGE:-bioagent1-api:local}
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    environment:
+      BIOAGENT_PROFILE: ${BIOAGENT_PROFILE:-lite}
+      BIOAGENT_API_ROOT: /state
+      BIOAGENT_EGRESS_CONFIG: /run/secrets/egress-client.json
+      BIOAGENT_ENABLE_EXTERNAL_DISCOVERY: ${BIOAGENT_ENABLE_EXTERNAL_DISCOVERY:-1}
+      BIOAGENT_BRAVE_SEARCH_TOKEN_FILE: ${BIOAGENT_BRAVE_SEARCH_TOKEN_FILE:-}
+      BIOAGENT_EGRESS_PROXY_NETWORKS: ${BIOAGENT_EGRESS_SUBNET:-172.30.86.0/24}
+      BIOAGENT_API_KEYS_FILE: /run/secrets/api-keys.json
+      BIOAGENT_INIT_DB: ${BIOAGENT_INIT_DB:-0}
+      BIOAGENT_DATABASE_URL: ${BIOAGENT_DATABASE_URL:-}
+      BIOAGENT_DATABASE_POOL_SIZE: ${BIOAGENT_DATABASE_POOL_SIZE:-2}
+      BIOAGENT_DATABASE_MAX_OVERFLOW: ${BIOAGENT_DATABASE_MAX_OVERFLOW:-2}
+      BIOAGENT_DATABASE_POOL_TIMEOUT: ${BIOAGENT_DATABASE_POOL_TIMEOUT:-30}
+      BIOAGENT_DATABASE_POOL_RECYCLE: ${BIOAGENT_DATABASE_POOL_RECYCLE:-1800}
+      BIOAGENT_STORAGE_ROOT: /data/files
+      BIOAGENT_EXECUTION_ROOT: /data/execution
+      BIOAGENT_EXECUTION_CONFIG: ${BIOAGENT_EXECUTION_CONFIG:-}
+      BIOAGENT_KNOW_HOW_DIR: ${BIOAGENT_KNOW_HOW_DIR:-/data/know-how}
+      BIOAGENT_MCP_NETWORKS: ${BIOAGENT_MCP_NETWORKS:-127.0.0.0/8,::1/128}
+      BIOAGENT_MCP_INTERNAL_HOSTS: ${BIOAGENT_MCP_INTERNAL_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_MCP_HOSTS: ${BIOAGENT_MCP_HOSTS:-localhost,127.0.0.1,::1}
+      BIOAGENT_QDRANT_URL: ${BIOAGENT_QDRANT_URL:-}
+      BIOAGENT_QDRANT_API_KEY: ${BIOAGENT_QDRANT_API_KEY:-}
+      BIOAGENT_QDRANT_TIMEOUT_SECONDS: ${BIOAGENT_QDRANT_TIMEOUT_SECONDS:-10}
+      BIOAGENT_REDIS_BROKER_URL: ${BIOAGENT_REDIS_BROKER_URL:-}
+      BIOAGENT_BACKGROUND_BROKER_URL: ${BIOAGENT_BACKGROUND_BROKER_URL:-${BIOAGENT_REDIS_BROKER_URL:-}}
+      BIOAGENT_BACKGROUND_QUEUE: ${BIOAGENT_BACKGROUND_QUEUE:-compute}
+      BIOAGENT_BACKGROUND_CONCURRENCY: ${BIOAGENT_BACKGROUND_CONCURRENCY:-1}
+      BIOAGENT_BACKGROUND_POLL_SECONDS: ${BIOAGENT_BACKGROUND_POLL_SECONDS:-0.2}
+      BIOAGENT_BACKGROUND_LEASE_SECONDS: ${BIOAGENT_BACKGROUND_LEASE_SECONDS:-30}
+      BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_QUEUE_TIMEOUT_SECONDS:-600}
+      BIOAGENT_BACKGROUND_MAX_EXECUTION_SECONDS: ${BIOAGENT_BACKGROUND_MAX_EXECUTION_SECONDS:-300}
+      BIOAGENT_BACKGROUND_CLEANUP_SECONDS: ${BIOAGENT_BACKGROUND_CLEANUP_SECONDS:-5}
+      BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_PUBLISH_TIMEOUT_SECONDS:-5}
+      BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS: ${BIOAGENT_BACKGROUND_VISIBILITY_TIMEOUT_SECONDS:-3600}
+      BIOAGENT_QUOTA_MODE: ${BIOAGENT_QUOTA_MODE:-local}
+      BIOAGENT_QUOTA_REDIS_URL: ${BIOAGENT_QUOTA_REDIS_URL:-}
+      BIOAGENT_QUOTA_NAMESPACE: ${BIOAGENT_QUOTA_NAMESPACE:-bioagent}
+      BIOAGENT_QUOTA_LEASE_SECONDS: ${BIOAGENT_QUOTA_LEASE_SECONDS:-30}
+      BIOAGENT_QUOTA_WAIT_SECONDS: ${BIOAGENT_QUOTA_WAIT_SECONDS:-30}
+      BIOAGENT_GLOBAL_ACTIVE_RUNS: ${BIOAGENT_GLOBAL_ACTIVE_RUNS:-4}
+      BIOAGENT_PER_USER_ACTIVE_RUNS: ${BIOAGENT_PER_USER_ACTIVE_RUNS:-2}
+      BIOAGENT_GLOBAL_MODEL_CONCURRENCY: ${BIOAGENT_GLOBAL_MODEL_CONCURRENCY:-4}
+      BIOAGENT_MAX_ACTIVE_RUNS: ${BIOAGENT_MAX_ACTIVE_RUNS:-1}
+      BIOAGENT_MAX_QUEUED_RUNS: ${BIOAGENT_MAX_QUEUED_RUNS:-4}
+      BIOAGENT_LOCAL_MODEL_CONCURRENCY: ${BIOAGENT_LOCAL_MODEL_CONCURRENCY:-2}
+      BIOAGENT_LOCAL_MODEL_QUEUE: ${BIOAGENT_LOCAL_MODEL_QUEUE:-8}
+      BIOAGENT_MAX_MODEL_CALLS: ${BIOAGENT_MAX_MODEL_CALLS:-80}
+      BIOAGENT_MAX_RUN_SECONDS: ${BIOAGENT_MAX_RUN_SECONDS:-1800}
+      BIOAGENT_MAX_EXECUTION_SECONDS: ${BIOAGENT_MAX_EXECUTION_SECONDS:-300}
+      BIOAGENT_CONTROL_POLL_SECONDS: ${BIOAGENT_CONTROL_POLL_SECONDS:-0.2}
+      BIOAGENT_CONTROL_LEASE_SECONDS: ${BIOAGENT_CONTROL_LEASE_SECONDS:-30}
+      BIOAGENT_CANCEL_WAIT_SECONDS: ${BIOAGENT_CANCEL_WAIT_SECONDS:-2}
+      BIOAGENT_SSE_HEARTBEAT_SECONDS: ${BIOAGENT_SSE_HEARTBEAT_SECONDS:-10}
+      BIOAGENT_MODEL_SERVICE_URL: ${BIOAGENT_MODEL_SERVICE_URL:-}
+      BIOAGENT_MODEL_SERVICE_TOKEN: ${BIOAGENT_MODEL_SERVICE_TOKEN:-}
+      BIOAGENT_MODEL_SERVICE_TIMEOUT: ${BIOAGENT_MODEL_SERVICE_TIMEOUT:-60}
+      BIOAGENT_MODEL_SERVICE_STARTUP_SECONDS: ${BIOAGENT_MODEL_SERVICE_STARTUP_SECONDS:-60}
+      BIOAGENT_MODEL_SERVICE_RETRY_SECONDS: ${BIOAGENT_MODEL_SERVICE_RETRY_SECONDS:-1}
+      BIOAGENT_DOCS_ENABLED: ${BIOAGENT_DOCS_ENABLED:-0}
+      BIOAGENT_ALLOWED_HOSTS: ${PUBLIC_DOMAIN:-localhost},localhost,127.0.0.1
+      BIOAGENT_ACCEL_DOWNLOADS: "1"
+      BIOAGENT_MAX_BODY_BYTES: ${API_MAX_BODY_BYTES:-3145728}
+      BIOAGENT_MAX_FILE_BYTES: ${API_MAX_FILE_BYTES:-2097152}
+      BIOAGENT_FORWARDED_ALLOW_IPS: ${BIOAGENT_NGINX_IP:-172.30.80.10}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    volumes:
+      - api-state:/state
+      - ${BIOAGENT_EGRESS_CLIENT_FILE:-${BIOAGENT_DATA_ROOT:-.}/secrets/egress-api.json}:/run/secrets/egress-client.json:ro
+      - files:/data/files
+      - execution:/data/execution
+      - ${API_KEYS_FILE:-./api-keys.json}:/run/secrets/api-keys.json:ro
+      - ${BIOAGENT_CONFIG_ROOT:-./config}:/etc/bioagent:ro
+      - ${BIOAGENT_KNOW_HOW_ROOT:-../bioagent_knowledge/know_how}:${BIOAGENT_KNOW_HOW_DIR:-/data/know-how}:ro
+    networks: [edge-api, vector, inference, egress-client]
+    depends_on:
+      egress:
+        condition: service_healthy
+      models:
+        condition: service_healthy
+        required: false
+    # One Uvicorn worker per container. Only Nginx publishes host ports.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  nginx:
+    image: ${NGINX_IMAGE:-nginx:1.28-alpine}
+    restart: unless-stopped
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-localhost}
+      API_MAX_BODY_BYTES: ${API_MAX_BODY_BYTES:-3145728}
+      NGINX_ENVSUBST_FILTER: ^(PUBLIC_DOMAIN|API_MAX_BODY_BYTES)$$
+    ports:
+      - ${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_HTTP_PORT:-8080}:80
+      - ${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_HTTPS_PORT:-8443}:443
+    volumes:
+      - ./nginx/${GATEWAY_TEMPLATE:-local.conf.template}:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx/api-locations.conf:/etc/nginx/templates/api-locations.inc.template:ro
+      - files:/data/files:ro
+      - certificates:/etc/letsencrypt:ro
+      - acme:/var/www/acme:ro
+    networks:
+      edge-api:
+        ipv4_address: ${BIOAGENT_NGINX_IP:-172.30.80.10}
+      edge-public: {}
+
+  certbot:
+    image: ${CERTBOT_IMAGE:-certbot/certbot:latest}
+    profiles: [certificates]
+    volumes:
+      - certificates:/etc/letsencrypt
+      - acme:/var/www/acme
+    networks: [egress-uplink]
+
+  models:
+    build:
+      context: ..
+      dockerfile: deploy/api/Dockerfile
+      args:
+        BIOAGENT_EXTRAS: api,memory-local
+        BIOAGENT_UID: ${BIOAGENT_UID:-10001}
+        BIOAGENT_GID: ${BIOAGENT_GID:-10001}
+    image: ${BIOAGENT_MODELS_IMAGE:-bioagent1-models:local}
+    profiles: [models]
+    restart: unless-stopped
+    init: true
+    command: ["python", "-m", "inference_http"]
+    environment:
+      BIOAGENT_INFERENCE_PROFILE: real
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      BIOAGENT_MODEL_SERVICE_TOKEN: ${BIOAGENT_MODEL_SERVICE_TOKEN:-}
+      BIOAGENT_BGE_MODEL_DIR: /models/bge-m3
+      BIOAGENT_RERANKER_MODEL_DIR: /models/reranker
+    volumes:
+      - ${BIOAGENT_WEIGHTS_ROOT:-./weights}:/models:ro
+    networks: [inference]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; r = urllib.request.Request('http://127.0.0.1:8081/v1/profile', headers={'Authorization': 'Bearer ' + os.environ['BIOAGENT_MODEL_SERVICE_TOKEN']}); urllib.request.urlopen(r, timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      start_period: 300s
+      retries: 3
+
+  egress:
+    image: ${BIOAGENT_EGRESS_IMAGE:-REPLACE_WITH_VERIFIED_SQUID_IMAGE}
+    user: ${BIOAGENT_UID:-10001}:${BIOAGENT_GID:-10001}
+    entrypoint: [squid]
+    command: [-N, -f, /etc/bioagent-egress/squid.conf]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=16777216"]
+    volumes:
+      - ${BIOAGENT_CONFIG_ROOT:-./config}/egress:/etc/bioagent-egress:ro
+    networks: [egress-client, egress-uplink]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    healthcheck:
+      test: [CMD, bash, -ec, 'exec 3<>/dev/tcp/127.0.0.1/3128; printf "CONNECT 127.0.0.1:443 HTTP/1.1\r\nHost: 127.0.0.1:443\r\n\r\n" >&3; IFS= read -r status <&3; [[ "$$status" == *" 403 "* ]]']
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  api-state:
+  files:
+  execution:
+  certificates:
+  acme:
+networks:
+  edge-api:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BIOAGENT_NETWORK_SUBNET:-172.30.80.0/24}
+  vector: {internal: true}
+  inference: {internal: true}
+  egress-client:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BIOAGENT_EGRESS_SUBNET:-172.30.86.0/24}
+  egress-uplink: {}
+  edge-public: {}

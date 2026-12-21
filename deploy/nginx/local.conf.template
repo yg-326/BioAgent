@@ -1,0 +1,14 @@
+# Nginx >= 1.27.3 is required for OSS upstream DNS resolve.
+resolver 127.0.0.11 valid=10s ipv6=off;
+upstream bioagent_api {
+    zone bioagent_api 64k;
+    least_conn;
+    server api:8000 resolve;
+    keepalive 16;
+}
+server {
+    listen 80;
+    server_name ${PUBLIC_DOMAIN};
+    server_tokens off;
+    include /etc/nginx/conf.d/api-locations.inc;
+}

@@ -14,6 +14,33 @@
 - [贡献代码](CONTRIBUTING.md)
 - [源码与镜像发布流程](release/RELEASING.md)
 
+## 完整生信案例：TCGA-LUSC 差异表达与富集分析
+
+[`examples/tcga_lusc/`](examples/tcga_lusc/) 展示了一个由 BioAgent 自主规划并完成的真实生信分析任务：
+基于 TCGA-LUSC bulk RNA-seq 计数数据，完成 Tumor vs Normal 差异表达分析（DESeq2）、
+GO（BP/CC/MF）功能富集、可视化与 HTML 报告。
+
+**科学结果**（真实运行产物，可核验）：
+
+- 16 例样本（Tumor 8 / Normal 8），22,146 个基因，**6,990 个显著差异基因**（`padj<0.05` 且 `|log2FC|≥1`）。
+- **1,372 个 GO 富集 term**（BP/CC/MF × up/down，enrichGO / BH 校正）。
+- 完整 HTML 分析报告与火山图、热图、PCA、富集图。
+
+![火山图](examples/tcga_lusc/figures/volcano_plot.png)
+![PCA](examples/tcga_lusc/figures/repro_pca.png)
+
+**可复现入口**（读取历史产物 → 结果核验 → 绘图 → 报告，不调用 LLM）：
+
+```bash
+cd examples/tcga_lusc
+pip install pandas numpy matplotlib
+python code/reproduce.py
+```
+
+**Agent 执行指标**（历史运行，如实记录）：全任务 12 次运行累计 13,259.9 秒；模型调用 200 次、
+总 token 7,793,171；代码执行 50 次（成功 30 / 失败 20）；人工确认 69 次。详见
+[`examples/tcga_lusc/workflow/execution_summary.md`](examples/tcga_lusc/workflow/execution_summary.md)。
+
 ## 开发与本地构建
 
 开发者可用 Python 3.11+ 安装 `pip install -e ".[api,website,models,background,execution,documents,test]"`，前端在 `frontend` 中运行 `npm ci` 和 `npm run build`。仅运行修改所需测试，不使用真实用户数据作为夹具。

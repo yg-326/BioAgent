@@ -1,0 +1,12 @@
+{
+  "n_samples": 16,
+  "n_tumor": 8,
+  "n_normal": 8,
+  "n_genes_tested": 22146,
+  "n_significant": 6990,
+  "n_up": 3729,
+  "n_down": 3261,
+  "n_go_terms": 1372,
+  "n_kegg_terms": 0,
+  "kegg_status": "unavailable"
+}

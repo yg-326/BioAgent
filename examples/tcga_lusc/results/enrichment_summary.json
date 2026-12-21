@@ -1,0 +1,98 @@
+{
+  "step": "go_kegg_enrichment",
+  "contrast": "Tumor_vs_Normal",
+  "direction_definition": "positive log2FoldChange = higher in Tumor",
+  "parameters": {
+    "orgdb": "org.Hs.eg.db",
+    "keytype": "ENTREZID",
+    "go_ontologies": ["BP", "CC", "MF"],
+    "p_adjust_method": "BH",
+    "pvalue_cutoff": 0.05,
+    "qvalue_cutoff": 0.2,
+    "kegg_organism": "hsa",
+    "kegg_fallback_internal_data": true,
+    "plot_show_category": 15,
+    "universe": "all prefiltered genes mapped to ENTREZID (union with up/down sets)"
+  },
+  "input_gene_sets": {
+    "n_up_entrez": 3096,
+    "n_down_entrez": 2783,
+    "n_universe_entrez": 18545
+  },
+  "id_mapping_loss": {
+    "n_significant_total": 6990,
+    "n_significant_with_entrez": 5879,
+    "n_significant_lost": 1111,
+    "n_universe_prefilter_genes": 22146,
+    "n_universe_entrez": 18545,
+    "n_universe_lost": 3601
+  },
+  "go_enrichment": {
+    "up": {
+      "BP": {
+        "n_terms": 251,
+        "top_term": "DNA-templated DNA replication",
+        "top_p_adjust": 1.6857e-18,
+        "top_count": 78
+      },
+      "CC": {
+        "n_terms": 63,
+        "top_term": "immunoglobulin complex",
+        "top_p_adjust": 4.8109e-15,
+        "top_count": 64
+      },
+      "MF": {
+        "n_terms": 31,
+        "top_term": "structural constituent of chromatin",
+        "top_p_adjust": 2.7344e-12,
+        "top_count": 31
+      }
+    },
+    "down": {
+      "BP": {
+        "n_terms": 802,
+        "top_term": "angiogenesis",
+        "top_p_adjust": 6.9899e-21,
+        "top_count": 164
+      },
+      "CC": {
+        "n_terms": 114,
+        "top_term": "external encapsulating structure",
+        "top_p_adjust": 8.372e-18,
+        "top_count": 157
+      },
+      "MF": {
+        "n_terms": 111,
+        "top_term": "actin binding",
+        "top_p_adjust": 4.3009e-09,
+        "top_count": 114
+      }
+    }
+  },
+  "kegg_enrichment": {
+    "mode": "unavailable",
+    "online_attempted": true,
+    "online_error": "Failed to download KEGG data (rest.kegg.jp unreachable; network disabled in this run environment)",
+    "internal_fallback_attempted": true,
+    "internal_fallback_error": "there is no package called 'KEGG.db'",
+    "annotation_available": false,
+    "kegg_up_terms": 0,
+    "kegg_down_terms": 0,
+    "empty_tables_with_header": true,
+    "interpretation": "KEGG ORA could not be evaluated; empty headered tables are reported, not a pipeline failure."
+  },
+  "output_files": {
+    "go_up_bp": "GO_BP_up.csv",
+    "go_down_bp": "GO_BP_down.csv",
+    "go_up_cc": "GO_CC_up.csv",
+    "go_down_cc": "GO_CC_down.csv",
+    "go_up_mf": "GO_MF_up.csv",
+    "go_down_mf": "GO_MF_down.csv",
+    "kegg_up": "KEGG_up.csv",
+    "kegg_down": "KEGG_down.csv",
+    "plots": "enrichment_dotplots.pdf",
+    "summary": "enrichment_summary.json"
+  },
+  "notes": ["enrichGO used readable=TRUE; geneID column therefore contains SYMBOLs.", "Universe = prefiltered genes mapped to ENTREZID, unioned with the up/down study sets (population set must contain the study set).", "KEGG online annotation unreachable and package KEGG.db absent -> KEGG results documented as unavailable.", "ORA only; no GSEA/GSVA, no batch correction."],
+  "generated_at": "2026-12-11T09:50:47+0000"
+}

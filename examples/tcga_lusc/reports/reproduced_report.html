@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"/>
+<title>TCGA-LUSC 差异表达与富集分析（复现报告）</title>
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.6}
+h1,h2{border-bottom:1px solid #eee;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left}
+th{background:#f5f5f5}code{background:#f5f5f5;padding:1px 5px;border-radius:3px}
+.note{color:#666;font-size:.9em}
+</style></head><body>
+<h1>TCGA-LUSC 肿瘤 vs 正常组织差异表达与功能富集分析</h1>
+<p class="note">本报告由 <code>code/reproduce.py</code> 从历史分析产物（<code>results/</code>）读取并核验后生成，
+不重新运行 DESeq2 / GO 富集，不调用任何 LLM。科学结果为真实历史运行产物。</p>
+
+<h2>结果核验</h2>
+<table>
+<tr><th>指标</th><th>数值</th></tr>
+<tr><td>样本数（Tumor / Normal）</td><td>16（8 / 8）</td></tr>
+<tr><td>预过滤后基因数</td><td>22146</td></tr>
+<tr><td>显著差异基因（padj&lt;0.05 且 |log2FC|≥1）</td><td>6990</td></tr>
+<tr><td>上调 / 下调</td><td>3729 / 3261</td></tr>
+<tr><td>GO 富集 term 数（BP/CC/MF × up/down）</td><td>1372</td></tr>
+<tr><td>KEGG 富集</td><td>0（状态：unavailable）</td></tr>
+</table>
+
+<h2>图表</h2>
+<h3>火山图（DESeq2 apeglm-shrunken LFC）</h3><img src="../figures/repro_volcano.png" style="max-width:800px;width:100%;border:1px solid #ddd;"/>
+<h3>Top DE 基因热图</h3><img src="../figures/repro_heatmap.png" style="max-width:800px;width:100%;border:1px solid #ddd;"/>
+<h3>PCA（log2(counts+1)）</h3><img src="../figures/repro_pca.png" style="max-width:800px;width:100%;border:1px solid #ddd;"/>
+<h3>GO BP up 富集点图</h3><img src="../figures/repro_go_bp_up_dotplot.png" style="max-width:800px;width:100%;border:1px solid #ddd;"/>
+<h3>GO BP down 富集点图</h3><img src="../figures/repro_go_bp_down_dotplot.png" style="max-width:800px;width:100%;border:1px solid #ddd;"/>
+</body></html>

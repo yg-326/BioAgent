@@ -1,0 +1,63 @@
+{
+  "format": "bioagent-tcga-lusc-metrics/v1",
+  "scientific_results": {
+    "dataset": "TCGA-LUSC (GDC STAR - Counts, GENCODE v36)",
+    "n_candidate_samples_before_qc": 64,
+    "n_final_samples": 16,
+    "n_tumor": 8,
+    "n_normal": 8,
+    "n_genes_tested": 22146,
+    "n_significant_degs": 6990,
+    "significance_threshold": "padj < 0.05 AND |log2FoldChange| >= 1 (DESeq2 Wald, apeglm shrunken LFC)",
+    "n_degs_up": 3729,
+    "n_degs_down": 3261,
+    "n_degs_up_entrez": 3096,
+    "n_degs_down_entrez": 2783,
+    "note_degs_split": "3729/3261 为 Ensembl 基因水平；映射 ENTREZ 后 3096/2783（5879 个成功映射）用于 GO/KEGG 富集",
+    "go_enrichment": {
+      "n_terms_total": 1372,
+      "up": {"BP": 251, "CC": 63, "MF": 31},
+      "down": {"BP": 802, "CC": 114, "MF": 111},
+      "method": "enrichGO (org.Hs.eg.db, ENTREZID), BH, pvalue<0.05, qvalue<0.2, ORA"
+    },
+    "kegg_enrichment": {
+      "n_terms": 0,
+      "status": "unavailable",
+      "reason": "rest.kegg.jp unreachable (run network disabled) and package KEGG.db not installed; empty headered tables reported, not a pipeline failure"
+    }
+  },
+  "historical_agent_execution": {
+    "note": "任务为真实执行；跨多次运行（12 个 run）最终完成科学分析。以下为数据库(bioagent_*)提取的真实累计与最终成功运行口径，二者分开记录，不虚构单次一次通过。",
+    "task_scope": "TCGA-LUSC Tumor vs Normal 差异表达 + GO/KEGG 富集 + 可视化报告",
+    "total_runs": 12,
+    "total_active_seconds": 13259.9,
+    "total_model_calls": 200,
+    "total_tokens": 7793171,
+    "total_input_tokens": 7289470,
+    "total_output_tokens": 503701,
+    "model": "deepseek-flash (全部角色)",
+    "code_executions_total": {"success": 30, "error": 20, "total": 50},
+    "manual_confirmation_events": {"await_decision": 69, "paused": 108},
+    "final_run": {
+      "run_key": "6588a27a22e88fc86ddc93f2fd494fb30c40da9413ec2771f71414ad5a899259",
+      "active_seconds": 1978.2,
+      "model_calls": 53,
+      "tokens": {"input": 2541488, "output": 159513, "total": 2701001},
+      "steps": {
+        "data_qc_plan": {"status": "complete", "attempts": 2, "repairs": 1, "accepted": true},
+        "differential_expression": {"status": "complete", "attempts": 5, "repairs": 4, "accepted": true},
+        "go_kegg_enrichment": {"status": "complete", "attempts": 1, "repairs": 0, "accepted": true},
+        "viz_report": {"status": "in progress at last snapshot", "attempts": 3, "repairs": 1, "accepted": false},
+        "process_audit": {"status": "pending", "attempts": 1, "repairs": 0, "accepted": false}
+      },
+      "await_decision_events": 28
+    }
+  },
+  "reproduction_metrics": "见 provenance/reproduction_metrics.json（由 code/reproduce.py 运行时生成）",
+  "workflow_nodes": [
+    "plan", "plan_gate", "capability_select", "rag_route", "context_prepare",
+    "dependency_prepare", "generate", "code_gate", "execute",
+    "execution_diagnose", "recovery_diagnose", "step_check", "await_decision",
+    "select_step", "step_commit", "prepare"
+  ]
+}
